@@ -1,5 +1,6 @@
 from treinador import *
-
+from pokemon import *
+from habilidades import *
 
 class Ginasio:
     def __init__(

@@ -2,6 +2,7 @@ from treinador import *
 from pokemon import *
 from habilidades import *
 
+
 class Ginasio:
     def __init__(
         self, nome: str, lider: Treinador, desafiante: Treinador, insignia: str
@@ -15,7 +16,7 @@ class Ginasio:
         pass
 
     def conceder_insignia(self):
-        pass
+        self.__desafiante.insignias += 1
 
     def verificar_vitoria(bool):
         pass

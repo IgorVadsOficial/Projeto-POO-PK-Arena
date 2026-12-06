@@ -13,7 +13,7 @@ class Atacavel(ABC):
         pass
 
 class Pokemon(Atacavel):
-    def __init__(self, nome:str, tipo, hp_maximo:int, ataque:int, defesa:int, velocidade:int, habilidades[]):
+    def __init__(self, nome:str, tipo, hp_maximo:int, ataque:int, defesa:int, velocidade:int, habilidades:list[Habilidade]):
         self.__nome = nome
         self.__tipo = tipo
         self.__hp_maximo = hp_maximo
@@ -23,7 +23,7 @@ class Pokemon(Atacavel):
         self.__velocidade = velocidade
         self.__habilidades = habilidades
 
-    def atacar(self, outro_pokemon):
+    def atacar(self, outro_pokemon:Pokemon):
         # Lógica de ataque entre pokemons
         pass
 

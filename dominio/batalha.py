@@ -12,14 +12,29 @@ class Ginasio:
         self.__desafiante = desafiante
         self.__insignia = insignia
 
+        @property
+        def insignia(self):
+            return self.__insignia
+
     def iniciar_batalha(self):
         pass
 
     def conceder_insignia(self):
+        # Verifica e avisa se tem um desafiante no ginasio
+        if self.__desafiante == None:
+            print("Não há desafiante para receber a insignia.")
+        # Concede a medalha para o desafiante e mostra que e qual insignia recebeu.
         self.__desafiante.insignias += 1
+        print(f"{self.__desafiante.nome} recebeu a {self.insignia}!")
 
-    def verificar_vitoria(bool):
-        pass
+    # Verifica se o desafiante venceu.
+    def verificar_vitoria(self, venceu: bool):
+        if venceu == True:
+            self.conceder_insignia()
+            return True
+
+        else:
+            return False
 
 
 class Batalha:

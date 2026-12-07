@@ -1,7 +1,7 @@
-from pokemon import Pokemon
+from pokemon import *
 from habilidades import *
-from treinador import Treinador
-from batalha import Batalha, Ginasio
+from treinador import *
+from batalha import *
 
 pikachu = Pokemon(
     nome="Pikachu",

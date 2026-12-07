@@ -16,6 +16,7 @@ class Item(ABC):
     def quantidade(self, valor: int):
         self.__quantidade = max(0, valor)
 
+    # Metodo abstrato para ser instanciado dentro da classe filha de Item.
     @abstractmethod
     def usar(self, alvo: Pokemon):
         pass
@@ -60,16 +61,19 @@ class Treinador(Item):
     def insignias(self, valor: int):
         self.__insignias = valor
 
+    # Se o treinador não tiver com o pokémon, o pókemon que ele selecionou é adicionado á lista de pokémons.
     def adicionar_pokemon(self, p: Pokemon):
         if p not in self.__pokemons:
             self.__pokemons.append(p)
 
+    # Se o treinador tiver com o pokémon, o pókemon que ele selecionou é removido da lista de pokémons.
     def remover_pokemon(self, p: Pokemon):
         if p in self.__pokemons:
             self.__pokemons.remove(p)
         else:
             print("Você não pode remover esse Pokémon porque você não está com ele!")
 
+    # Se o treinador tiver com o pokémon o pókemon que ele selecionou vira o atual.
     def selecionar_pokemon(self, p: Pokemon):
         if p in self.__pokemons:
             self.__pokemon_atual = p

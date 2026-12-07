@@ -1,4 +1,3 @@
-from dominio.pokemon import Pokemon
 
 class Habilidade():
     def __init__(self, nome:str, tipo:str, categoria:str, poder:int, precisao:float, usos_maximos:int):
@@ -9,18 +8,41 @@ class Habilidade():
         self.__categoria = categoria    # dano, cura, buff, debuff
 
         self.__poder = poder
-        self.__precisao = precisao
-        self.__usos_maximos = usos_maximos
-        self.__usos_restantes = usos_maximos
+        self.__precisao = precisao          # ATENÇÃO, LEMBRAR DE LEVAR ISSO EM CONSIDERAÇÃO NO CALCULO DE ACERTO
+        self.__pp_maximo = usos_maximos
+        self.__pp_atual = usos_maximos
+        self.__pp_custo = 1
 
-    def executar(self, alvo:Pokemon):
+    def executar(self, quem_executou, alvo):
         # Logica para executar uma habilidade
-        pass
+        if self.pp_custo <= self.pp_atual:      # <--------- Checagem se o pokemon tem PP para executar o movimento
+            self.pp_atual = self.pp_atual - self.pp_custo   # Gastando o PP
+            if self.categoria == "ataque" or self.categoria == "ataque especial":
+                dano_fase_01 = ((2 * 10)/5) + 2
+                dano_fase_02 = dano_fase_01 * self.poder
+
+                if self.categoria == "ataque":
+                    dano_fase_03 = dano_fase_02 * quem_executou.ataque / alvo.defesa
+                else:
+                    dano_fase_03 = dano_fase_02 * quem_executou.ataque_especial / alvo.defesa_especial
+
+                dano_fase_04 = (dano_fase_03 / 50) + 2
+
+                # Calculando STAB
+                if self.tipo == quem_executou.tipo:
+                    dano_final = int(dano_fase_04 * 1.5)
+                else:
+                    dano_final = int(dano_fase_04)
+
+                alvo.receber_dano(dano_final)
+        else:
+            print("PP insuficiente")    # PLACEHOLDER, MUDAR ASSIM QUE POSSÍVEL
 
     def restaurar_usos(item):
         # Logica para restaurar uso de habilidade com item
         pass
 
+    
     @property
     def tipo(self):
         return self.__tipo
@@ -29,13 +51,56 @@ class Habilidade():
     def tipo(self, tipo):
         self.__tipo = tipo
 
+    @property
+    def categoria(self):
+        return self.__categoria
+
+    @property.setter
+    def categoria(self, valor_categoria):
+        self.__categoria = valor_categoria
+
+    @property
+    def poder(self):
+        return self.__poder
+
+    @property.setter
+    def poder(self, valor_poder):
+        self.__poder = valor_poder
+
+    @property
+    def pp_maximo(self):
+        return self.__pp_maximo
+
+    @property.setter
+    def pp_maximo(self, valor_pp_maximo):
+        self.__pp_maximo = valor_pp_maximo
+
+    @property
+    def pp_atual(self):
+        return self.__pp_atual
+
+    @property.setter
+    def pp_atual(self, valor_pp_atual):
+        self.__pp_atual = valor_pp_atual
+
+    @property
+    def pp_custo(self):
+        return self.__pp_custo
+
+    @property.setter
+    def pp_custo(self, valor_pp_custo):
+        self.__pp_custo == valor_pp_custo
+
+
+# Preenchendo habilidades: NOME --> TIPO --> CAREGORIA --> PODER --> PRECISAO --> PP
 # ===== HABILIDADES DO TIPO NORMAL =====
-arranhao = Habilidade("Arranhão", "normal", "dano", 999, 95, 20)
-soco_forte = Habilidade("Soco Forte", "normal", "dano", 999, 100, 30)
+arranhao = Habilidade("Arranhão", "normal", "ataque", 40, 100, 35)
+pancada = Habilidade("Pancada", "normal", "ataque", 40, 100, 35)
+pancada_brusca = Habilidade("Pancada Brusca", "normal", "ataque", 80, 75, 20)
 
 # ===== HABILIDADES DO TIPO ELETRICO =====
-choque_do_trovao = Habilidade("Choque do Trovão", "eletrico", "dano", 999, 90, 20)
+choque_do_trovao = Habilidade("Choque do Trovão", "eletrico", "ataque especial", 40, 100, 30)   # Tem efeito secundário de 10% de causar paralisia
 
 # ===== HABILIDADES DO TIPO FOGO =====
 brasa = Habilidade("Brasa", "fogo", "dano", 40, 100, 30)
-presa_de_fogo = Habilidade("Presa de Fogo", "fogo", "dano", 65, 100, 20)
+presa_de_fogo = Habilidade("Presa de Fogo", "fogo", "ataque especial", 65, 100, 20)

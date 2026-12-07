@@ -1,0 +1,27 @@
+=== Entrada 1 ============================================
+- DATA E HORA: 2026-12-06, 21:22
+- FERRAMENTA E MODELO: GPT-5 (modelo gratuito), conversa nvoa
+- PROMPT (LITERAL): Quais os atributos de um pokemon nos jogos clássicos? Liste para mim
+as que realmente importam no combate. Sem sugestão de código.
+- RESPOSTA (RESUMO): HP (hit Points) - Pontos de vida, Attack - Ataque, Defense - Defesa,
+Special Attack (Sp. Atk) - Ataque Especial, Special Defense (Sp. Def) - Defesa Especial,
+Speed - Velocidade. Outros importantes: Nível, Tipo, Evasão, Critical Hit Rate.
+- O QUE ENTENDI: Para que o jogo esteja mais próximo de suas versões clássicas originais
+esses atributos são importantes no calculo de dano e efeitos.
+- O QUE MUDEI: Adicionei Ataque Especial e Defesa Especial aos atributos da classe Pokemon em pokemon.py.
+(commit 56c70159b4f3a51227df1299db68f4cda2d336e8). Nenhum trecho de código foi copiado, escrevi a mão.
+- COMO VERIFIQUEI: Sem testes, demo.py ainda sem funcionamento.
+- O QUE DESCARTEI: Nada foi descartado, apenas adicionado.
+=== Entrada 2 ============================================
+- DATA E HORA: 2026-12-07, 18:43
+- FERRAMENTA E MODELO: GPT-5 (modelo gratuito), mesma conversa
+- PROMPT (LITERAL): Me dê a formula de calculo de dano dos golpes do pokemons.
+- RESPOSTA (RESUMO): Fórmula de dano: D = ((2L/5 + 2) * P * A/Df / 50 + 2) * M onde
+D é o dano causado, L o nível do Pokémon atacante, P é o Poder base do golpe, A é o
+atributo ofensivo do atacante, Df o atgributo defensivo do alvo e M os Multipicadores de dano.
+- O QUE ENTENDI: Os jogos tem uma formula fixa para habilidades de dano, sejam golpes físicos
+ou golpes especiais, ambos tendo a mesma lógica, mudando apenas alguma variavel ou outra.
+- O QUE MUDEI: Implementei a fórmula no método executar() em habilidades.py.
+(commit 56c70159b4f3a51227df1299db68f4cda2d336e8). Código feito a mão, nenhum código foi fornecido pela IA.
+- COMO VERIFIQUEI: Sem testes, demo.py ainda sem funcionamento.
+- O QUE DESCARTEI: Nada foi descartado, apenas adicionado.

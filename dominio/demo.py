@@ -7,8 +7,11 @@ pikachu = Pokemon(
     nome="Pikachu",
     tipo="eletrico",
     hp_maximo=35,
+    nocauteado=False,
     ataque=55,
     defesa=30,
+    ataque_especial=ataque_especial,
+    efesa_especial=defesa_especial,
     velocidade=90,
     habilidades=[arranhao, choque_do_trovao],
 )
@@ -17,10 +20,13 @@ geodude = Pokemon(
     nome="Geodude",
     tipo="pedra",
     hp_maximo=40,
+    nocauteado=False,
     ataque=80,
     defesa=100,
+    ataque_especial=ataque_especial,
+    efesa_especial=defesa_especial,
     velocidade=20,
-    habilidades=[arranhao, soco_forte],
+    habilidades=[arranhao, pancada_brusca],
 )
 
 lider = Treinador(

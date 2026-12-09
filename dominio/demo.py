@@ -3,6 +3,7 @@ from habilidades import *
 from treinador import *
 from batalha import *
 from itens import *
+from rich import print
 
 pikachu = Pokemon(
     nome="Pikachu",
@@ -98,7 +99,7 @@ batalha = Batalha(
 rodando = True
 
 while rodando:
-    print("============== DEMO POKEMON ARENA ==============")
+    print(f"============== [bold black]DEMO:[/bold black] [bold red]ARENA POKÉMON[/bold red] 👾 ==============")
     print("O que deseja testar na demo?")
     print("[1] - Iniciar Jogo\n[2] - Teste de habilidades\n[3] - Teste de Items\n[0] - Sair do jogo")
     opcao = int(input("Digite o número correspondente: ").strip())
@@ -109,7 +110,7 @@ while rodando:
             rodando = False
         # INICIANDO O JOGO
         case 1:
-            print("============== ARENA POKEMON ==============")
+            print("============== [bold red]ARENA POKÉMON[/bold red] 👾 ==============")
             print(f"Boas vindas ao {ginasio.nome}!")
             print(f"Que bom vê-lo aqui. Como você se chama?")
             desafiante.nome = input("Nome de Treinador: ").strip() # <--- strip para remover espaços nas pontas
@@ -186,13 +187,12 @@ while rodando:
             print(f"Pokemon atual: {lider.pokemon_atual.nome}")
             print(f"HP atual: {lider.pokemon_atual.hp}/{lider.pokemon_atual.hp_maximo}\nAtaque: {lider.pokemon_atual.ataque}\nDefesa: {lider.pokemon_atual.defesa}")
     
-
-
-
         # TESTANDO USO DE ITEMS
         case 3:
             pass
-
+        
+        case _:
+            print("Opção invalida! ")
     encerrar = input(f"Deseja encerrar por aqui, {desafiante.nome}? [S/N]?").strip().upper()
     if encerrar == "S":
         rodando = False

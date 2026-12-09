@@ -64,7 +64,7 @@ class Reviver(Item):
             alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
             print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
-            # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade se acabou.
+            # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade que acabou.
             return True
 
 

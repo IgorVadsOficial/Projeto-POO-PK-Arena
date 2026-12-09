@@ -3,7 +3,8 @@
 Arena PK é um jogo de batalhas Pokémon por turnos, desenvolvido em Python como
 projeto final da disciplina de Programação Orientada a Objetos (POO). A proposta
 é construir uma experiência de batalha com treinadores,
-habilidades, itens e ginásios, usando Pygame para a interface gráfica.
+habilidades, itens e ginásios, usando Rich para uma interface interativa no
+terminal.
 
 > **Status:** projeto em desenvolvimento. A interface e o fluxo completo do
 > jogo ainda estão sendo construídos.
@@ -12,8 +13,8 @@ habilidades, itens e ginásios, usando Pygame para a interface gráfica.
 
 - Aplicar conceitos de POO em um jogo funcional.
 - Usar o diagrama UML como referência para o modelo de domínio.
-- Criar uma interface gráfica com Pygame, mantendo as regras do jogo separadas
-  da camada visual.
+- Criar uma interface no terminal com Rich, mantendo as regras do jogo separadas
+  da apresentação.
 - Organizar o projeto em módulos e documentar sua evolução.
 
 ## Como será o jogo
@@ -39,40 +40,41 @@ esse modelo.
 | `Ginasio` | Organiza o desafio entre líder e desafiante e a concessão da insígnia. |
 
 O modelo aplica encapsulamento, herança, abstração, polimorfismo e associações
-entre objetos. A interface Pygame deve chamar as classes do domínio, sem
-concentrar as regras de combate no laço de eventos ou nos elementos visuais.
+entre objetos. A interface com Rich deve chamar as classes do domínio, sem
+concentrar as regras de combate no menu ou na apresentação visual.
 
 ## Tecnologias
 
 - **Python 3.9 ou superior**
-- **Pygame** para a interface gráfica
+- **Rich** para estilos, formatação e elementos visuais no terminal
 - **Git e GitHub** para controle de versão e colaboração
 
 ## Organização
 
 ```text
 .
-├── dominio/              # Classes e regras do jogo, sem dependência do Pygame
+├── dominio/              # Classes e regras do jogo, sem dependência da interface
 │   ├── batalha.py
 │   ├── demo.py
 │   ├── habilidades.py
+│   ├── itens.py
 │   ├── pokemon.py
 │   └── treinador.py
 ├── docs/
 │   └── UML.png           # Diagrama de classes
 ├── diarios/              # Diários individuais do projeto
-├── jogo.py               # Ponto de entrada previsto para a interface Pygame
+├── jogo.py               # Ponto de entrada da interface com Rich
 └── README.md
 ```
 
 ## Preparação do ambiente
 
-Com Python instalado, crie e ative um ambiente virtual e instale o Pygame:
+Com Python instalado, crie e ative um ambiente virtual e instale o Rich:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install pygame
+python -m pip install rich
 ```
 
 No Windows, ative o ambiente com:
@@ -81,8 +83,15 @@ No Windows, ative o ambiente com:
 .venv\Scripts\Activate.ps1
 ```
 
-O ponto de entrada planejado para o jogo é `jogo.py`. A execução completa será
-documentada quando a interface e o fluxo jogável estiverem implementados.
+Execute a demonstração atual a partir da raiz do projeto:
+
+```bash
+python jogo.py
+```
+
+Na interface atual, é possível iniciar o fluxo inicial do jogo, testar
+habilidades e sair do menu. O conteúdo exibido pelo terminal é apresentado com
+recursos de formatação do Rich, como texto colorido e estilos em negrito.
 
 ## Equipe
 

@@ -168,38 +168,38 @@ class Treinador:
 
         return True
     
-    class PocaoDeCura(Item):
-        def __init__(self, quantidade: int = 1, cura: int = 20):
-            super().__init__("Poção de Cura", quantidade)
-            self.__cura = cura
+class PocaoDeCura(Item):
+    def __init__(self, quantidade: int = 1, cura: int = 20):
+        super().__init__("Poção de Cura", quantidade)
+        self.__cura = cura
 
-        def usar(self, alvo: Pokemon):
-            if alvo.nocauteado == True:
-                print(f"{alvo.nome} está nocauteado! Use um Reviver.")
-                return False
-            if alvo.hp >= alvo.hp_maximo:
-                print(f"{alvo.nome} já está com o HP cheio.")
-                return False
+    def usar(self, alvo: Pokemon):
+        if alvo.nocauteado == True:
+            print(f"{alvo.nome} está nocauteado! Use um Reviver.")
+            return False
+        if alvo.hp >= alvo.hp_maximo:
+            print(f"{alvo.nome} já está com o HP cheio.")
+            return False
 
-            hp_antes = alvo.hp # Variavel que guarda o hp antes da cura.
+        hp_antes = alvo.hp # Variavel que guarda o hp antes da cura.
             
-            if alvo.hp < alvo.hp_maximo and alvo.nocauteado == False:
-                alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
-                self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
-                print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
+        if alvo.hp < alvo.hp_maximo and alvo.nocauteado == False:
+            alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
+            self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
+            print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
                 
-    class Reviver(Item):
-        def __init__(self, quantidade: int = 1, porcentagem: float = 0.5):
-            super().__init__("Reviver", quantidade)
-            self.__porcentagem = porcentagem
+class Reviver(Item):
+    def __init__(self, quantidade: int = 1, porcentagem: float = 0.5):
+        super().__init__("Reviver", quantidade)
+        self.__porcentagem = porcentagem
 
-        def usar(self, alvo: Pokemon):
-            if alvo.nocauteado == False:
-                print(f"{alvo.nome} não está nocauteado.")
-                return False
-            else:
-                alvo.nocauteado = False  # Altera a condição de nocauteado do pokémon.
-                # Usa o setter do hp para devolver 50% do hp do pokémon em um número inteiro.
-                alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
-                self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
-                print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
+    def usar(self, alvo: Pokemon):
+        if alvo.nocauteado == False:
+            print(f"{alvo.nome} não está nocauteado.")
+            return False
+        else:
+            alvo.nocauteado = False  # Altera a condição de nocauteado do pokémon.
+            # Usa o setter do hp para devolver 50% do hp do pokémon em um número inteiro.
+            alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
+            self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
+            print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")

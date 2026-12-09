@@ -33,7 +33,7 @@ class Treinador:
         return self.__pokemon_atual
 
     @pokemon_atual.setter
-    # Verifica e avisa que o pokémon que quer virar atual tem que estár na equipe.
+    # Verifica e avisa que o pokémon que vai virar atual tem que estár na equipe.
     def pokemon_atual(self, p: Pokemon):
         if p not in self.pokemons:
             raise ValueError("O Pokémon selecionado deve pertencer à equipe.")

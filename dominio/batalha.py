@@ -3,7 +3,6 @@ from pokemon import *
 from habilidades import *
 from itens import *
 
-
 class Ginasio:
     def __init__(
         self, nome: str, lider: Treinador, desafiante: Treinador, insignia: str
@@ -32,7 +31,8 @@ class Ginasio:
     def iniciar_batalha(self):
         pass
 
-    # Metodo que dá a medalha para o treinador desafiante quando ele vence o lider.
+    # Metodo que dá a insignia para o treinador desafiante quando ele vence o lider.
+
     def conceder_insignia(self):
         # Verifica e avisa se não tem um desafiante no ginasio.
         if self.desafiante is None:
@@ -110,7 +110,12 @@ atacante_atual: Treinador,finalizada: bool,):
         pass
 
     def usar_item(self, item: Item):
-        pass
+        # Verifica se o item está no inventário do treinador atual.
+        if item not in self.__turno_atual.inventario:
+            print("Este item não está no inventário do treinador atual.")
+            return False
+        else:
+            return self.__turno_atual.usar_item(item)
 
     def verificar_vencedor(self):
         pass

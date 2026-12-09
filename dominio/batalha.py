@@ -28,7 +28,7 @@ class Ginasio:
     def insignia(self):
         return self.__insignia
 
-    def iniciar_batalha(self) -> Batalha:
+    def iniciar_batalha(self):
         pass
 
     def conceder_insignia(self):

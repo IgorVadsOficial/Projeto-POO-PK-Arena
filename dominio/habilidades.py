@@ -42,12 +42,19 @@ class Habilidade():
         # Logica para restaurar uso de habilidade com item
         pass
 
+    @property
+    def nome(self):
+        return self.__nome
+
+    @nome.setter
+    def nome(self, novo_nome):
+        self.__nome = novo_nome
     
     @property
     def tipo(self):
         return self.__tipo
 
-    @property.setter
+    @tipo.setter
     def tipo(self, tipo):
         self.__tipo = tipo
 
@@ -55,7 +62,7 @@ class Habilidade():
     def categoria(self):
         return self.__categoria
 
-    @property.setter
+    @categoria.setter
     def categoria(self, valor_categoria):
         self.__categoria = valor_categoria
 
@@ -63,7 +70,7 @@ class Habilidade():
     def poder(self):
         return self.__poder
 
-    @property.setter
+    @poder.setter
     def poder(self, valor_poder):
         self.__poder = valor_poder
 
@@ -71,7 +78,7 @@ class Habilidade():
     def pp_maximo(self):
         return self.__pp_maximo
 
-    @property.setter
+    @pp_maximo.setter
     def pp_maximo(self, valor_pp_maximo):
         self.__pp_maximo = valor_pp_maximo
 
@@ -79,7 +86,7 @@ class Habilidade():
     def pp_atual(self):
         return self.__pp_atual
 
-    @property.setter
+    @pp_atual.setter
     def pp_atual(self, valor_pp_atual):
         self.__pp_atual = valor_pp_atual
 
@@ -87,7 +94,7 @@ class Habilidade():
     def pp_custo(self):
         return self.__pp_custo
 
-    @property.setter
+    @pp_custo.setter
     def pp_custo(self, valor_pp_custo):
         self.__pp_custo == valor_pp_custo
 

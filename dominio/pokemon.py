@@ -8,7 +8,7 @@ class Atacavel(ABC):
         pass
 
     @abstractmethod
-    def esta_vivo(self):
+    def nocauteado(self):
         pass
 
 class Pokemon(Atacavel):
@@ -43,15 +43,11 @@ class Pokemon(Atacavel):
             self.hp = 0
             self.nocauteado = True
 
-    def curar(self, quantidade:int):
-        # Lógica para curar o pokemon e atualizar o HP atual
-        pass
-
     @property
     def nome(self):
         return self.__nome
 
-    @property.setter
+    @nome.setter
     def nome(self, nome):
         self.__nome = nome
 
@@ -59,7 +55,7 @@ class Pokemon(Atacavel):
     def tipo(self):
         return self.__tipo
 
-    @property.setter
+    @tipo.setter
     def tipo(self, tipo):
         self.__tipo = tipo
 
@@ -67,7 +63,7 @@ class Pokemon(Atacavel):
     def hp_maximo(self):
         return self.__hp_maximo
 
-    @property.setter
+    @hp_maximo.setter
     def hp_maximo(self, valor_hp_maixmo):
         self.__hp_maximo = valor_hp_maixmo
 
@@ -75,7 +71,7 @@ class Pokemon(Atacavel):
     def hp(self):
         return self.__hp
 
-    @property.setter
+    @hp.setter
     def hp(self, valor_hp):
         if valor_hp >= self.__hp_maximo:                    # Caso valor seja maior que HP maximo
             self.__hp = self.__hp_maximo
@@ -88,7 +84,7 @@ class Pokemon(Atacavel):
     def nocauteado(self):
         return self.__nocauteado
 
-    @property.setter
+    @nocauteado.setter
     def nocauteado(self, nocaute:bool):
         self.__nocauteado = nocaute
     
@@ -97,7 +93,7 @@ class Pokemon(Atacavel):
     def ataque(self):
         return self.__ataque
 
-    @property.setter
+    @ataque.setter
     def ataque(self, valor_ataque):
         self.__ataque = valor_ataque
 
@@ -105,7 +101,7 @@ class Pokemon(Atacavel):
     def defesa(self):
         return self.__defesa
 
-    @property.setter
+    @defesa.setter
     def defesa(self, valor_defesa):
         self.__defesa = valor_defesa
 
@@ -113,7 +109,7 @@ class Pokemon(Atacavel):
     def ataque_especial(self):
         return self.__ataque_especial
 
-    @property.setter
+    @ataque_especial.setter
     def ataque_especial(self, valor_ataque_especial):
         self.__ataque_especial = valor_ataque_especial
 
@@ -121,16 +117,15 @@ class Pokemon(Atacavel):
     def defesa_especial(self):
         return self.__defesa_especial
 
-    @property.setter
+    @defesa_especial.setter
     def defesa_especial(self, valor_defesa_especial):
         self.__defesa_especial = valor_defesa_especial
 
     @property
     def habilidades(self):
-        #logica para pegar as informações da atividade
-        pass
+        return self.__habilidades
 
-    @property.setter
+    @habilidades.setter
     def habilidades(self, nome_habilidade:Habilidade):
         #logica para adicionar uma nova habilidade ao pokemon
         pass

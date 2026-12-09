@@ -12,9 +12,9 @@ class Atacavel(ABC):
         pass
 
 class Pokemon(Atacavel):
-    def __init__(self, nome:str, tipo, hp_maximo:int, ataque:int, defesa:int, ataque_especial:int, defesa_especial:int, velocidade:int, habilidades:list[Habilidade]):
+    def __init__(self, nome:str, tipos:list, hp_maximo:int, ataque:int, defesa:int, ataque_especial:int, defesa_especial:int, velocidade:int, habilidades:list[Habilidade]):
         self.__nome = nome
-        self.__tipo = tipo
+        self.__tipos = tipos
         self.__hp_maximo = hp_maximo
         self.__hp = hp_maximo   # <---- HP atual, começa do mesmo tamanho que hp máximo
         self.__nocauteado = False
@@ -52,12 +52,12 @@ class Pokemon(Atacavel):
         self.__nome = nome
 
     @property
-    def tipo(self):
-        return self.__tipo
+    def tipos(self):
+        return self.__tipos
 
-    @tipo.setter
-    def tipo(self, tipo):
-        self.__tipo = tipo
+    @tipos.setter
+    def tipos(self, tipos:list):
+        self.__tipos = tipos
 
     @property
     def hp_maximo(self):
@@ -124,8 +124,3 @@ class Pokemon(Atacavel):
     @property
     def habilidades(self):
         return self.__habilidades
-
-    @habilidades.setter
-    def habilidades(self, nome_habilidade:Habilidade):
-        #logica para adicionar uma nova habilidade ao pokemon
-        pass

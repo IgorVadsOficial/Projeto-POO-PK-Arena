@@ -6,7 +6,7 @@ from itens import *
 
 pikachu = Pokemon(
     nome="Pikachu",
-    tipo="eletrico",
+    tipos=["eletrico"],
     hp_maximo=35,
     ataque=55,
     defesa=30,
@@ -18,7 +18,7 @@ pikachu = Pokemon(
 
 geodude = Pokemon(
     nome="Geodude",
-    tipo="pedra",
+    tipos=["pedra", "terrestre"],
     hp_maximo=40,
     ataque=80,
     defesa=100,
@@ -30,31 +30,31 @@ geodude = Pokemon(
 
 bulbassauro = Pokemon(
     nome="Bulbassauro",
-    tipo="planta/veneno",
+    tipos=["planta", "veneno"],
     hp_maximo=45,
     ataque=49,
     defesa=49,
     ataque_especial=65,
     defesa_especial=65,
     velocidade=45,
-    habilidades=[]
+    habilidades=[investida, chicote_de_vinha, acido, folha_navalha]
 )
 
 squirtle = Pokemon(
     nome="Squirtle",
-    tipo="agua",
+    tipos=["agua"],
     hp_maximo=44,
     ataque=48,
     defesa=65,
     ataque_especial=50,
     defesa_especial=64,
     velocidade=43,
-    habilidades=[]
+    habilidades=[investida, jato_de_agua, mordida, hidro_bomba]
 )
 
 charmander = Pokemon(
     nome="Charmander",
-    tipo="fogo",
+    tipos=["fogo"],
     hp_maximo=39,
     ataque=52,
     defesa=43,
@@ -100,7 +100,7 @@ rodando = True
 while rodando:
     print("============== DEMO POKEMON ARENA ==============")
     print("O que deseja testar na demo?")
-    print("[1] - Iniciar Jogo\n[2] - Ataque e calculo de dano\n[3] - Teste de Items\n[0] - Sair do jogo")
+    print("[1] - Iniciar Jogo\n[2] - Teste de habilidades\n[3] - Teste de Items\n[0] - Sair do jogo")
     opcao = int(input("Digite o número correspondente: ").strip())
     while opcao != 1 and opcao != 2 and opcao != 3 and opcao != 0:
         opcao = int(input("Opção inválida, digite 1, 2, 3 ou 0: "))
@@ -120,7 +120,7 @@ while rodando:
             if escolha == 1:
                 desafiante.pokemons[0] = pikachu_A = Pokemon(
                     nome="Pikachu",
-                    tipo="eletrico",
+                    tipos="eletrico",
                     hp_maximo=35,
                     ataque=55,
                     defesa=30,
@@ -132,7 +132,7 @@ while rodando:
             elif escolha == 2:
                 desafiante.pokemons[0] = squirtle_A = Pokemon(
                     nome="Squirtle",
-                    tipo="agua",
+                    tipos="agua",
                     hp_maximo=44,
                     ataque=48,
                     defesa=65,
@@ -144,7 +144,7 @@ while rodando:
             elif escolha == 3:
                 desafiante.pokemons[0] = charmander_A = Pokemon(
                     nome="Charmander",
-                    tipo="fogo",
+                    tipos="fogo",
                     hp_maximo=39,
                     ataque=52,
                     defesa=43,
@@ -178,7 +178,7 @@ while rodando:
                     desafiante.pokemon_atual,
                     lider.pokemon_atual
                     )
-            print(f"Wow!! {desafiante.pokemon_atual.nome} lançou {desafiante.pokemon_atual.habilidades[1].nome} e causou {lider.pokemon_atual.hp_maximo - lider.pokemon_atual.hp} de dano no {lider.pokemon_atual.nome}")
+                print(f"Wow!! {desafiante.pokemon_atual.nome} lançou {desafiante.pokemon_atual.habilidades[1].nome} e causou {lider.pokemon_atual.hp_maximo - lider.pokemon_atual.hp} de dano no {lider.pokemon_atual.nome}")
             print(f"===== {desafiante.nome} =====")
             print(f"Pokemon atual: {desafiante.pokemon_atual.nome}")
             print(f"HP atual: {desafiante.pokemon_atual.hp}/{desafiante.pokemon_atual.hp_maximo}\nAtaque: {desafiante.pokemon_atual.ataque}\nDefesa: {desafiante.pokemon_atual.defesa}")

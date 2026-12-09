@@ -1,7 +1,7 @@
 from abc import ABC, abstractmethod
 from pokemon import *
 
-
+# Classe Abstrata
 class Item(ABC):
     def __init__(self, nome: str, quantidade: int):
         self.__nome = nome

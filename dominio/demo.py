@@ -10,8 +10,8 @@ pikachu = Pokemon(
     nocauteado=False,
     ataque=55,
     defesa=30,
-    ataque_especial=ataque_especial,
-    efesa_especial=defesa_especial,
+    ataque_especial=50,
+    defesa_especial=40,
     velocidade=90,
     habilidades=[arranhao, choque_do_trovao],
 )
@@ -23,8 +23,8 @@ geodude = Pokemon(
     nocauteado=False,
     ataque=80,
     defesa=100,
-    ataque_especial=ataque_especial,
-    efesa_especial=defesa_especial,
+    ataque_especial=30,
+    defesa_especial=30,
     velocidade=20,
     habilidades=[arranhao, pancada_brusca],
 )

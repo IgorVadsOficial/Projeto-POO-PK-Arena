@@ -53,11 +53,3 @@ ginasio = Ginasio(
     desafiante=desafiante,
     insignia="Insignia da Rocha",
 )
-
-batalha = Batalha(
-    turnos=0,
-    participantes=[lider, desafiante],
-    pokemon_ativos=[geodude, pikachu],
-    turno_atual=desafiante,
-    finaliza=False,
-)

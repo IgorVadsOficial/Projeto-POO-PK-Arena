@@ -3,13 +3,13 @@ from itens import *
 
 class Treinador:
     def __init__(self,nome: str, insignias: int, inventario: list[Item], pokemons: list[Pokemon],pokemon_atual: Pokemon,):
-        # Avisa se o nome está vazio e gera um erro e interrompe a execução normal do código.
+        # Verifica e avisa se o nome está vazio.
         if nome is None or nome.strip() == "":
             raise ValueError("O nome do treinador não pode ficar vazio.")
-        # Avisa que a equipe não pode ser menor que 1 e nem maior que 6 e gera um erro e interrompe a execução normal do código.
+        # Verifica e avisa que a equipe não pode ser menor que 1 e nem maior que 6.
         if len(pokemons) < 1 or len(pokemons) > 6:
             raise ValueError("A equipe deve ter entre 1 e 6 Pokémons.")
-        # Avisa se o pokémon atual não está na equipe e gera um erro e interrompe a execução normal do código.
+        # Verifica e avisa se o pokémon atual não está na equipe.
         if pokemon_atual not in pokemons:
             raise ValueError("O Pokémon atual deve pertencer à equipe.")
 
@@ -33,7 +33,7 @@ class Treinador:
         return self.__pokemon_atual
 
     @pokemon_atual.setter
-    # Avisa que o pokémon que quer virar atual tem que estár na equipe e gera um erro e interrompe a execução normal do código.
+    # Verifica e avisa que o pokémon que quer virar atual tem que estár na equipe.
     def pokemon_atual(self, p: Pokemon):
         if p not in self.pokemons:
             raise ValueError("O Pokémon selecionado deve pertencer à equipe.")
@@ -54,7 +54,7 @@ class Treinador:
 
     @insignias.setter
     def insignias(self, valor: int):
-        # Avisa que a quantide de insignias não pode ficar abaixo de 0 e gera um erro e interrompe a execução normal do código.
+        # Verifica e avisa que a quantide de insignias não pode ficar abaixo de 0.
         if valor < 0:
             raise ValueError("A quantidade de insignias não pode ser negativa.")
         self.__insignias = valor

@@ -52,6 +52,10 @@ class Treinador:
     @property
     def nome(self):
         return self.__nome
+    
+    @nome.setter
+    def nome(self,nome):
+        self.__nome = nome
 
     @property
     def pokemon_atual(self):
@@ -201,6 +205,7 @@ class Reviver(Item):
         self.__porcentagem = porcentagem
 
     def usar(self, alvo: Pokemon):
+        # Verifica se o pokémon está nocauteado.
         if alvo.nocauteado == False:
             print(f"{alvo.nome} não está nocauteado.")
             return False
@@ -210,3 +215,32 @@ class Reviver(Item):
             alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
             print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
+
+
+class Elixir(Item):
+    def __init__(self, quantidade: int = 1, pp_restaurado: int = 10):
+        super().__init__("Elixir", quantidade)
+        self.__pp_restaurado = pp_restaurado
+
+    def usar(self, alvo: Pokemon, habilidade: Habilidade):
+        # Verifica se o pokémon está nocauteado.
+        if alvo.nocauteado:
+            print(f"{alvo.nome} está nocauteado! Use um Reviver.")
+            return False
+
+        # Verifica se o pokémon tem essa habilidade.
+        if habilidade not in alvo.habilidades:
+            print(f"{alvo.nome} não possui essa habilidade.")
+            return False
+
+        # Se a habilidade estiver com o PP cheio, o elixir é gasto mesmo assim.
+        if habilidade.pp_atual >= habilidade.pp_maximo:
+            self.quantidade -= 1
+            print(f"{habilidade.nome} já estava com o PP cheio. O elixir foi desperdiçado!")
+            return True
+        # Se o pp da habilidade for menor que o máximo, o elixir restaura os PP (sem passar do máximo) e diminui o item do inventario.
+        elif habilidade.pp_atual < habilidade.pp_maximo:
+            habilidade.pp_atual = min(habilidade.pp_maximo, habilidade.pp_atual + self.__pp_restaurado)
+            self.quantidade -= 1
+            print(f"{habilidade.nome} teve {self.__pp_restaurado} pontos de PP restaurados.")
+            return True  # Avisa o usar_item que o item foi usado de fato.

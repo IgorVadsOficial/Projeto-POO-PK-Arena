@@ -16,7 +16,7 @@ class Pokemon(Atacavel):
         self.__nome = nome
         self.__tipo = tipo
         self.__hp_maximo = hp_maximo
-        self.__hp = hp_maximo
+        self.__hp = hp_maximo   # <---- HP atual, começa do mesmo tamanho que hp máximo
         self.__nocauteado = False
         self.__ataque = ataque
         self.__defesa = defesa
@@ -64,6 +64,36 @@ class Pokemon(Atacavel):
         self.__tipo = tipo
 
     @property
+    def hp_maximo(self):
+        return self.__hp_maximo
+
+    @property.setter
+    def hp_maximo(self, valor_hp_maixmo):
+        self.__hp_maximo = valor_hp_maixmo
+
+    @property
+    def hp(self):
+        return self.__hp
+
+    @property.setter
+    def hp(self, valor_hp):
+        if valor_hp >= self.__hp_maximo:                    # Caso valor seja maior que HP maximo
+            self.__hp = self.__hp_maximo
+        elif valor_hp > 0 and valor_hp < self.__hp_maximo:  # Caso valor seja maior que zero e menor que hp máximo
+            self.__hp = valor_hp
+        else:                           # Caso valor seja menor que zero (não deve existir vida negativa)
+            self.__hp = 0
+
+    @property
+    def nocauteado(self):
+        return self.__nocauteado
+
+    @property.setter
+    def nocauteado(self, nocaute:bool):
+        self.__nocauteado = nocaute
+    
+
+    @property
     def ataque(self):
         return self.__ataque
 
@@ -94,27 +124,6 @@ class Pokemon(Atacavel):
     @property.setter
     def defesa_especial(self, valor_defesa_especial):
         self.__defesa_especial = valor_defesa_especial
-
-    @property
-    def hp(self):
-        return self.__hp
-
-    @property.setter
-    def hp(self, valor_hp):
-        if valor_hp >= self.__hp_maximo:                    # Caso valor seja maior que HP maximo
-            self.__hp = self.__hp_maximo
-        elif valor_hp > 0 and valor_hp < self.__hp_maximo:  # Caso valor seja maior que zero e menor que hp máximo
-            self.__hp = valor_hp
-        else:                           # Caso valor seja menor que zero (não deve existir vida negativa)
-            self.__hp = 0
-
-    @property
-    def nocauteado(self):
-        return self.__nocauteado
-
-    @property.setter
-    def nocauteado(self, nocaute:bool):
-        self.__nocauteado = nocaute
 
     @property
     def habilidades(self):

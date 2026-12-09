@@ -89,9 +89,9 @@ ginasio = Ginasio(
 batalha = Batalha(
     turnos=0,
     participantes=[lider, desafiante],
-    pokemon_ativos=[geodude, pikachu],
-    turno_atual=desafiante,
-    finaliza=False,
+    pokemons_ativos=[geodude, pikachu],
+    atacante_atual=desafiante,
+    finalizada=False,
 )
 
 rodando = True

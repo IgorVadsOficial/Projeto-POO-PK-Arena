@@ -2,6 +2,7 @@ from pokemon import *
 from habilidades import *
 from treinador import *
 from batalha import *
+from itens import *
 
 pikachu = Pokemon(
     nome="Pikachu",

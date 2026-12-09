@@ -85,7 +85,7 @@ class Treinador:
         self.__insignias = valor
 
     # Se o treinador não tiver com o pokémon, o pókemon que ele selecionou é adicionado á lista de pokémons.
-    def adicionar_pokemon(self, p: Pokemon) -> bool:
+    def adicionar_pokemon(self, p: Pokemon):
         # Verifica se tem menos de 6 pokémons na equipe, se não tiver retorna falso.
         if len(self.pokemons) >= 6:
             print("A equipe não pode ter mais de 6 Pokémons.")
@@ -106,7 +106,7 @@ class Treinador:
         return True
 
     # Se o treinador tiver com o pokémon, o pokémon que ele selecionou é removido da lista de pokémons.
-    def remover_pokemon(self, p: Pokemon) -> bool:
+    def remover_pokemon(self, p: Pokemon):
         # Verifica se o treinador tem mais de 1 pokémon para poder remover um pokémon e retorna falso.
         if len(self.pokemons) <= 1:
             print("O treinador não pode ficar com menos de 1 Pokémon.")
@@ -127,16 +127,23 @@ class Treinador:
         return True
 
     # Se o treinador tiver com o pokémon o pókemon que ele selecionou vira o atual.
-    def selecionar_pokemon(self, p: Pokemon) -> bool:
-        # Se o treinador tiver com o pokémon em sua equipe ele vira o pokémon atual.
-        if p in self.pokemons:
+    def selecionar_pokemon(self, p: Pokemon):
+        # Verifica se o pokémon está nocauteado antes de selecionar.
+        if p.nocauteado == True:
+            print("Você não pode selecionar esse Pokémon porque ele está nocauteado!")
+            return False
+        
+        # Se o treinador não tiver com o pokémon em sua equipe, o treinador é avisado e retorna falso.
+        if p not in self.pokemons:
+            print("Você não pode selecionar esse Pokémon porque você não está com ele!")
+            return False
+        
+        # Se o treinador tiver com o pokémon em sua equipe e ele não estiver nocauteado ele vira o pokémon atual.
+        if p in self.pokemons and p.nocauteado == False:
             self.pokemon_atual = p
             return True
-        # Se o treinador não tiver com o pokémon em sua equipe, o treinador é avisado.
-        print("Você não pode selecionar esse Pokémon porque você não está com ele!")
-        return False
 
-    def usar_item(self, item: Item) -> bool:
+    def usar_item(self, item: Item):
         # Se o item não tiver no inventario é avisado.
         if item not in self.inventario:
             print("Este item não está no inventário.")
@@ -160,3 +167,39 @@ class Treinador:
             self.inventario.remove(item)
 
         return True
+    
+    class PocaoDeCura(Item):
+        def __init__(self, quantidade: int = 1, cura: int = 20):
+            super().__init__("Poção de Cura", quantidade)
+            self.__cura = cura
+
+        def usar(self, alvo: Pokemon):
+            if alvo.nocauteado == True:
+                print(f"{alvo.nome} está nocauteado! Use um Reviver.")
+                return False
+            if alvo.hp >= alvo.hp_maximo:
+                print(f"{alvo.nome} já está com o HP cheio.")
+                return False
+
+            hp_antes = alvo.hp # Variavel que guarda o hp antes da cura.
+            
+            if alvo.hp < alvo.hp_maximo and alvo.nocauteado == False:
+                alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
+                self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
+                print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
+                
+    class Reviver(Item):
+        def __init__(self, quantidade: int = 1, porcentagem: float = 0.5):
+            super().__init__("Reviver", quantidade)
+            self.__porcentagem = porcentagem
+
+        def usar(self, alvo: Pokemon):
+            if alvo.nocauteado == False:
+                print(f"{alvo.nome} não está nocauteado.")
+                return False
+            else:
+                alvo.nocauteado = False  # Altera a condição de nocauteado do pokémon.
+                # Usa o setter do hp para devolver 50% do hp do pokémon em um número inteiro.
+                alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
+                self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
+                print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")

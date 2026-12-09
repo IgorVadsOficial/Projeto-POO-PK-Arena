@@ -24,14 +24,7 @@ class Item(ABC):
 
 
 class Treinador:
-    def __init__(
-        self,
-        nome: str,
-        insignias: int,
-        inventario: list[Item],
-        pokemons: list[Pokemon],
-        pokemon_atual: Pokemon,
-    ):
+    def __init__(self,nome: str, insignias: int, inventario: list[Item], pokemons: list[Pokemon],pokemon_atual: Pokemon,):
         # Avisa se o nome está vazio e gera um erro e interrompe a execução normal do código.
         if nome is None or nome.strip() == "":
             raise ValueError("O nome do treinador não pode ficar vazio.")

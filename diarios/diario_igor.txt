@@ -11,7 +11,7 @@ Como verifiquei: eu não fiz a verificação na hora, vou esperar rodar a demo p
 Data e hora: 09/12/2026, [Não informa.]
 Ferramenta e modelo: Claude (claude.ai), Claude Sonnet 5.5, conversa nova.
 Prompt (literal): "Quais os Itens do Pokemon Fire Red que restaura os pp?"
-Resposta (resumo): A resposta listou os quatro itens que restauram PP no FireRed: Ether (10 PP de um golpe), Max Ether (todo o PP de um golpe), Elixir (10 PP de todos os golpes) e Max Elixir (todo o PP de todos os golpes). Citou também itens relacionados: PP Up e PP Max, que só aumentam o PP máximo, e a Leppa Berry, que restaura PP apenas como item segurado em batalha. Mencionou ainda que o Centro Pokémon restaura todo o PP de graça. Observação: a informação sobre Ether e Elixir serem vendidos na loja da Indigo Plateau provavelmente está incorreta, e os locais citados (Rota 2 e Rota 25) precisam ser conferidos em uma fonte como a Bulbapedia.
+Resposta (resumo): A resposta listou os quatro itens que restauram PP no FireRed: Ether (10 PP de um golpe), Max Ether (todo o PP de um golpe), Elixir (10 PP de todos os golpes) e Max Elixir (todo o PP de todos os golpes). Citou também itens relacionados: PP Up e PP Max, que só aumentam o PP máximo, e a Leppa Berry, que restaura PP apenas como item segurado em batalha.
 O que entendi: Quais são os itens que tem a função de restaurar o uso das habilidades, resolvi focar no Elixir.
 O que mudei: Me deu a ideia de criar a class item "Elixir" no treinador.py.
 Como verifiquei: eu não fiz a verificação ainda, vou esperar rodar a demo para fazer o teste. 

@@ -28,9 +28,6 @@ class Ginasio:
     def insignia(self):
         return self.__insignia
 
-    def iniciar_batalha(self):
-        pass
-
     # Metodo que dá a insignia para o treinador desafiante quando ele vence o lider.
     def conceder_insignia(self):
         # Verifica e avisa se não tem um desafiante no ginasio.
@@ -97,16 +94,81 @@ atacante_atual: Treinador,finalizada: bool,):
             return self.__finalizada
 
     def iniciar_batalha(self):
-        pass
+        self.__turnos = 0
+        self.__finalizada = False
+
+        print("Batalha iniciada!")
+
+        while not self.__finalizada:
+            self.__turnos += 1
+
+            vencedor = self.verificar_vencedor()
+
+            if vencedor is not None:
+                break
+
+            if self.__turno_atual == self.__participantes[0]:
+                self.__turno_atual = self.__participantes[1]
+            else:
+                self.__turno_atual = self.__participantes[0]
+
+        self.finalizar_batalha()
 
     def finalizar_batalha(self):
-        pass
+        # Verifica se a batalha já foi finalizada.
+        vencedor = self.verificar_vencedor()
+
+        if vencedor is not None:
+            print(f"Batalha finalizada!")
+            print(f"Vencedor: {vencedor.nome}")
+            print(f"Total de turnos: {self.__turnos}")
 
     def trocar_pokemon(self, novo: Pokemon):
-        pass
+        troca = self.__participantes.index(self.__turno_atual)
+
+        # Verifica se o pokemón escolhido pertence à equipe do treinador atual, se não está nocauteado e se já não está ativo.
+        if novo not in self.__turno_atual.pokemons:
+            print("Este Pokemón não pertence à equipe do treinador atual, escolha outro.")
+            return False
+
+        if novo.nocauteado:
+            print("Este Pokemón está impossibilitado de lutar, escolha outro.")
+            return False
+
+        if novo == self.__pokemons_ativos[troca]:
+            print("Este Pokemón já está ativo, escolha outro.")
+            return False
+
+        self.__pokemons_ativos[troca] = novo
+
+        print(f"O Pokemón {novo.nome} foi trocado com sucesso!")
+        return True
 
     def executar_ataque(self, h: Habilidade):
-        pass
+        if self.__finalizada:
+            return False
+
+        # Identifica quem ataca e quem defende.
+        indice = self.__participantes.index(self.__turno_atual)
+        atacante = self.__pokemons_ativos[indice]
+        defensor = self.__pokemons_ativos[1 - indice]
+
+        # Verifica se o pokemón está nocauteado.
+        if atacante.nocauteado:
+            print(f"O pokémon {atacante.nome} está nocauteado e não consegue mais atacar.")
+            return False
+
+        if defensor.nocauteado:
+            print(f"O pokemón {defensor.nome} está nocauteado e não consegue mais atacar.")
+            return False
+
+        # Executa o ataque.
+        h.executar(atacante, defensor)
+
+        # Verifica se tem um vencedor.
+        self.verificar_vencedor()
+
+        return True
 
     def usar_item(self, item: Item, habilidade: Habilidade = None):
         # Verifica se o item está no inventário do treinador atual.
@@ -117,4 +179,19 @@ atacante_atual: Treinador,finalizada: bool,):
             return self.__turno_atual.usar_item(item, habilidade)
 
     def verificar_vencedor(self):
-        pass
+        # Verifica se um dos treinadores teve os pokemóns nocauteados e dá a vitória para o outro treinador.
+        for treinador in self.__participantes:
+            pokemons_nocauteados = True
+
+            for pokemon in treinador.pokemons:
+                if not pokemon.nocauteado:
+                    pokemons_nocauteados = False
+                    break
+
+            if pokemons_nocauteados:
+                self.__finalizada = True
+
+                if treinador == self.__participantes[0]:
+                    return self.__participantes[1]
+                else:
+                    return self.__participantes[0]

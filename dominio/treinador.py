@@ -1,7 +1,8 @@
 from abc import ABC, abstractmethod
 from pokemon import *
 
-# Classe Abstrata
+
+# Classe Abstrata.
 class Item(ABC):
     def __init__(self, nome: str, quantidade: int):
         self.__nome = nome
@@ -11,7 +12,7 @@ class Item(ABC):
     def quantidade(self) -> int:
         return self.__quantidade
 
-    # max(0, valor) impede que a quantidade de itens fique abaixo de 0.
+    # O max(0, valor) impede que a quantidade de itens fique abaixo de 0.
     @quantidade.setter
     def quantidade(self, valor: int):
         self.__quantidade = max(0, valor)
@@ -98,13 +99,13 @@ class Treinador:
         # Se o pokémon não tiver na equipe e a equipe for menor que 6 ele é adicionado na equipe.
         self.pokemons.append(p)
 
-        # Se o treinador não tiver nenhum pokemon equipado, o primeiro pokémon que ele adicionar vai virar o atual.
+        # Se o treinador não tiver nenhum pokémon equipado, o primeiro pokémon que ele adicionar vai virar o atual.
         if self.pokemon_atual is None:
             self.pokemon_atual = p
 
         return True
 
-    # Se o treinador tiver com o pokémon, o pókemon que ele selecionou é removido da lista de pokémons.
+    # Se o treinador tiver com o pokémon, o pokémon que ele selecionou é removido da lista de pokémons.
     def remover_pokemon(self, p: Pokemon) -> bool:
         # Verifica se o treinador tem mais de 1 pokémon para poder remover um pokémon e retorna falso.
         if len(self.pokemons) <= 1:

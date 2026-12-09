@@ -132,12 +132,12 @@ class Treinador:
         if p.nocauteado == True:
             print("Você não pode selecionar esse Pokémon porque ele está nocauteado!")
             return False
-        
+
         # Se o treinador não tiver com o pokémon em sua equipe, o treinador é avisado e retorna falso.
         if p not in self.pokemons:
             print("Você não pode selecionar esse Pokémon porque você não está com ele!")
             return False
-        
+
         # Se o treinador tiver com o pokémon em sua equipe e ele não estiver nocauteado ele vira o pokémon atual.
         if p in self.pokemons and p.nocauteado == False:
             self.pokemon_atual = p
@@ -167,27 +167,34 @@ class Treinador:
             self.inventario.remove(item)
 
         return True
-    
+
+
 class PocaoDeCura(Item):
     def __init__(self, quantidade: int = 1, cura: int = 20):
         super().__init__("Poção de Cura", quantidade)
         self.__cura = cura
 
     def usar(self, alvo: Pokemon):
+        # Verifica se o pokémon está nocauteado.
         if alvo.nocauteado == True:
             print(f"{alvo.nome} está nocauteado! Use um Reviver.")
             return False
+        # Verifica se o pokémon está com a vida cheia.
         if alvo.hp >= alvo.hp_maximo:
             print(f"{alvo.nome} já está com o HP cheio.")
             return False
 
-        hp_antes = alvo.hp # Variavel que guarda o hp antes da cura.
-            
+        hp_antes = alvo.hp  # Variavel que guarda o hp antes da cura.
+
+        # Se o Pokémon tiver com a vida menor que a maxima e não tiver nocauteado ele é curado e é removido o item de cura.
         if alvo.hp < alvo.hp_maximo and alvo.nocauteado == False:
             alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
-            print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
-                
+            print(
+                f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})"
+            )
+
+
 class Reviver(Item):
     def __init__(self, quantidade: int = 1, porcentagem: float = 0.5):
         super().__init__("Reviver", quantidade)

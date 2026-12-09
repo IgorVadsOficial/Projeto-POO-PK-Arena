@@ -1,0 +1,8 @@
+=== Entrada 1 ============================================
+Data e hora: 08/12/2026 – 21:03
+Ferramenta e modelo: ChatGPT – GPT-6, conversa nova.
+Prompt (literal): "Qual a diferença de raise ValueError e print no Python?"
+Resposta (resumo): Explicou que print() apenas exibe mensagens no terminal, sem interromper a execução do programa, enquanto raise ValueError gera uma exceção para indicar que um valor é inválido, interrompendo o fluxo normal do código.
+O que entendi: Que o "print" serve apenas para mensagens simples na tela já o "raise ValueError" é para dar mensagens de erros avisando que o valor é invalido.
+O que mudei: mudei os prints que eu tinha colocado na verificação do inicializador, no setter de pokemon_atual e no setter de insgnias para raise ValueError.
+Como verifiquei: eu não fiz a verificação na hora, vou esperar rodar a demo para fazer o teste.

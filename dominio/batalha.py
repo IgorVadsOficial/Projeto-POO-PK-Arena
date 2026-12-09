@@ -32,7 +32,6 @@ class Ginasio:
         pass
 
     # Metodo que dá a insignia para o treinador desafiante quando ele vence o lider.
-
     def conceder_insignia(self):
         # Verifica e avisa se não tem um desafiante no ginasio.
         if self.desafiante is None:

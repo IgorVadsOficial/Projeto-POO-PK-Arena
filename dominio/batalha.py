@@ -12,29 +12,36 @@ class Ginasio:
         self.__desafiante = desafiante
         self.__insignia = insignia
 
-        @property
-        def insignia(self):
-            return self.__insignia
+    @property
+    def nome(self):
+        return self.__nome
 
-    def iniciar_batalha(self):
+    @property
+    def lider(self):
+        return self.__lider
+
+    @property
+    def desafiante(self):
+        return self.__desafiante
+
+    @property
+    def insignia(self):
+        return self.__insignia
+
+    def iniciar_batalha(self) -> Batalha:
         pass
 
     def conceder_insignia(self):
         # Verifica e avisa se não tem um desafiante no ginasio.
-        if self.__desafiante == None:
+        if self.desafiante is None:
             print("Não há desafiante para receber a insignia.")
-        # Concede a medalha para o desafiante e mostra que e qual insignia recebeu.
-        self.__desafiante.insignias += 1
-        print(f"{self.__desafiante.nome} recebeu a {self.insignia}!")
-
-    # Verifica se o treinador desafiante venceu.
-    def verificar_vitoria(self, venceu: bool):
-        if venceu == True:
-            self.conceder_insignia()
-            return True
-
-        else:
             return False
+        # Concede a medalha para o desafiante e mostra que e qual insignia recebeu.
+        self.desafiante.insignias += 1
+        print(f"{self.desafiante.nome} recebeu a {self.insignia}!")
+        return True
+
+    # ATENÇÃO: Não adicionei o metodo "verificar_vitoria" que está na UML porque vitória deveria ser determinada por Batalha, enquanto Ginasio apenas deveria iniciar batalha e conceder a recompensa.
 
 
 class Batalha:

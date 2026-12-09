@@ -11,7 +11,7 @@ class Item(ABC):
     def quantidade(self) -> int:
         return self.__quantidade
 
-    # max(0, valor) impede que a quantidade de itens fique negativa.
+    # max(0, valor) impede que a quantidade de itens fique abaixo de 0.
     @quantidade.setter
     def quantidade(self, valor: int):
         self.__quantidade = max(0, valor)
@@ -22,7 +22,7 @@ class Item(ABC):
         pass
 
 
-class Treinador(Item):
+class Treinador:
     def __init__(
         self,
         nome: str,
@@ -31,8 +31,19 @@ class Treinador(Item):
         pokemons: list[Pokemon],
         pokemon_atual: Pokemon,
     ):
+        # Avisa se o nome está vazio e gera um erro e interrompe a execução normal do código.
+        if nome is None or nome.strip() == "":
+            raise ValueError("O nome do treinador não pode ficar vazio.")
+        # Avisa que a equipe não pode ser menor que 1 e nem maior que 6 e gera um erro e interrompe a execução normal do código.
+        if len(pokemons) < 1 or len(pokemons) > 6:
+            raise ValueError("A equipe deve ter entre 1 e 6 Pokémons.")
+        # Avisa se o pokémon atual não está na equipe e gera um erro e interrompe a execução normal do código.
+        if pokemon_atual not in pokemons:
+            raise ValueError("O Pokémon atual deve pertencer à equipe.")
+
         self.__nome = nome
-        self.__insignias = insignias
+        # O max(0, insignias) impede que a quantidade de insignias fique abaixo de 0.
+        self.__insignias = max(0, insignias)
         self.__inventario = inventario
         self.__pokemons = pokemons
         self.__pokemon_atual = pokemon_atual
@@ -44,6 +55,14 @@ class Treinador(Item):
     @property
     def pokemon_atual(self):
         return self.__pokemon_atual
+
+    @pokemon_atual.setter
+    # Avisa que o pokémon que quer virar atual tem que estár na equipe e gera um erro e interrompe a execução normal do código.
+    def pokemon_atual(self, p: Pokemon):
+        if p not in self.pokemons:
+            raise ValueError("O Pokémon selecionado deve pertencer à equipe.")
+        else:
+            self.__pokemon_atual = p
 
     @property
     def inventario(self):
@@ -59,41 +78,84 @@ class Treinador(Item):
 
     @insignias.setter
     def insignias(self, valor: int):
+        # Avisa que a quantide de insignias não pode ficar abaixo de 0 e gera um erro e interrompe a execução normal do código.
+        if valor < 0:
+            raise ValueError("A quantidade de insignias não pode ser negativa.")
         self.__insignias = valor
 
     # Se o treinador não tiver com o pokémon, o pókemon que ele selecionou é adicionado á lista de pokémons.
-    def adicionar_pokemon(self, p: Pokemon):
-        if p not in self.__pokemons:
-            self.__pokemons.append(p)
+    def adicionar_pokemon(self, p: Pokemon) -> bool:
+        # Verifica se tem menos de 6 pokémons na equipe, se não tiver retorna falso.
+        if len(self.pokemons) >= 6:
+            print("A equipe não pode ter mais de 6 Pokémons.")
+            return False
+
+        # Se o pokémon já tiver na equipe o treinador é avisado, se não tiver retorna falso.
+        if p in self.pokemons:
+            print("Este Pokémon já está na equipe.")
+            return False
+
+        # Se o pokémon não tiver na equipe e a equipe for menor que 6 ele é adicionado na equipe.
+        self.pokemons.append(p)
+
+        # Se o treinador não tiver nenhum pokemon equipado, o primeiro pokémon que ele adicionar vai virar o atual.
+        if self.pokemon_atual is None:
+            self.pokemon_atual = p
+
+        return True
 
     # Se o treinador tiver com o pokémon, o pókemon que ele selecionou é removido da lista de pokémons.
-    def remover_pokemon(self, p: Pokemon):
-        if p in self.__pokemons:
-            self.__pokemons.remove(p)
-        else:
+    def remover_pokemon(self, p: Pokemon) -> bool:
+        # Verifica se o treinador tem mais de 1 pokémon para poder remover um pokémon e retorna falso.
+        if len(self.pokemons) <= 1:
+            print("O treinador não pode ficar com menos de 1 Pokémon.")
+            return False
+
+        # Se o pokémon não tiver na equipe o treinador é avisado e retorna falso.
+        if p not in self.pokemons:
             print("Você não pode remover esse Pokémon porque você não está com ele!")
+            return False
+        # Se o pokémon que tem que ser removido for o pokémon atual, o pokémon atual é removido da equipe e se o treinador tiver mais que 1 pokémon, o pokémon atual vira o primeiro pokémon da lista de pokémons.
+        if p == self.pokemon_atual:
+            self.pokemons.remove(p)
+            self.pokemon_atual = self.pokemons[0]
+            return True
+
+        # Se o pokémon tiver na equipe e for diferente do pokémon atual ele é apenas removido da equipe.
+        self.pokemons.remove(p)
+        return True
 
     # Se o treinador tiver com o pokémon o pókemon que ele selecionou vira o atual.
-    def selecionar_pokemon(self, p: Pokemon):
-        if p in self.__pokemons:
-            self.__pokemon_atual = p
+    def selecionar_pokemon(self, p: Pokemon) -> bool:
+        # Se o treinador tiver com o pokémon em sua equipe ele vira o pokémon atual.
+        if p in self.pokemons:
+            self.pokemon_atual = p
+            return True
+        # Se o treinador não tiver com o pokémon em sua equipe, o treinador é avisado.
+        print("Você não pode selecionar esse Pokémon porque você não está com ele!")
+        return False
 
-    def usar_item(self, item: Item):
+    def usar_item(self, item: Item) -> bool:
         # Se o item não tiver no inventario é avisado.
-        if item not in self.__inventario:
+        if item not in self.inventario:
             print("Este item não está no inventário.")
+            return False
 
         # Verifica e avisa se o item tiver acabau.
         if item.quantidade <= 0:
             print("Este item acabou.")
+            return False
 
-        # Verifica e avisa se o Treinador não tiver nenhum pokémon equipado no momento.
-        if self.__pokemon_atual is None:
-            print("Nenhum Pokémon não está selecionado.")
+        # Verifica e avisa se o treinador não tiver nenhum pokémon equipado no momento.
+        if self.pokemon_atual is None:
+            print("Nenhum Pokémon está selecionado.")
+            return False
 
-        # Usa o item.
-        item.usar(self.__pokemon_atual)
+        # Usa o item (metodo que vem da interface Item).
+        item.usar(self.pokemon_atual)
 
         # Se o item tiver acabado ele é removido do inventário.
         if item.quantidade == 0:
-            self.__inventario.remove(item)
+            self.inventario.remove(item)
+
+        return True

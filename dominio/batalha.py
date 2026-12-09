@@ -108,13 +108,13 @@ atacante_atual: Treinador,finalizada: bool,):
     def executar_ataque(self, h: Habilidade):
         pass
 
-    def usar_item(self, item: Item):
+    def usar_item(self, item: Item, habilidade: Habilidade = None):
         # Verifica se o item está no inventário do treinador atual.
         if item not in self.__turno_atual.inventario:
             print("Este item não está no inventário do treinador atual.")
             return False
         else:
-            return self.__turno_atual.usar_item(item)
+            return self.__turno_atual.usar_item(item, habilidade)
 
     def verificar_vencedor(self):
         pass

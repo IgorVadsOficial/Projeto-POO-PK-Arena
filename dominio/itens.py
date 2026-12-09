@@ -19,7 +19,7 @@ class Item(ABC):
 
     # Metodo abstrato para ser instanciado dentro da classe filha de Item.
     @abstractmethod
-    def usar(self, alvo: Pokemon):
+    def usar(self, alvo: Pokemon, habilidade: Habilidade = None):
         pass
     
 class PocaoDeCura(Item):
@@ -27,7 +27,7 @@ class PocaoDeCura(Item):
         super().__init__("Poção de Cura", quantidade)
         self.__cura = cura
 
-    def usar(self, alvo: Pokemon):
+    def usar(self, alvo: Pokemon, habilidade: Habilidade = None):
         # Verifica se o pokémon está nocauteado.
         if alvo.nocauteado == True:
             print(f"{alvo.nome} está nocauteado! Use um Reviver.")
@@ -44,6 +44,8 @@ class PocaoDeCura(Item):
             alvo.hp = alvo.hp + self.__cura  # Usa o setter do hp para curar o pokémon.
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
             print(f"{alvo.nome} recuperou {alvo.hp - hp_antes} de HP! ({alvo.hp}/{alvo.hp_maximo})")
+            # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade se acabou.
+            return True
 
 
 class Reviver(Item):
@@ -51,7 +53,7 @@ class Reviver(Item):
         super().__init__("Reviver", quantidade)
         self.__porcentagem = porcentagem
 
-    def usar(self, alvo: Pokemon):
+    def usar(self, alvo: Pokemon, habilidade: Habilidade = None):
         # Verifica se o pokémon está nocauteado.
         if alvo.nocauteado == False:
             print(f"{alvo.nome} não está nocauteado.")
@@ -62,6 +64,8 @@ class Reviver(Item):
             alvo.hp = int(alvo.hp_maximo * self.__porcentagem)
             self.quantidade -= 1  # Diminui a quantidade desse item do inventario.
             print(f"{alvo.nome} foi revivido com {alvo.hp}/{alvo.hp_maximo} de HP!")
+            # Informa ao treinador que o item foi aplicado, para confirmar o uso e remover a unidade se acabou.
+            return True
 
 
 class Elixir(Item):
@@ -69,7 +73,7 @@ class Elixir(Item):
         super().__init__("Elixir", quantidade)
         self.__pp_restaurado = pp_restaurado
 
-    def usar(self, alvo: Pokemon, habilidade: Habilidade):
+    def usar(self, alvo: Pokemon, habilidade: Habilidade = None):
         # Verifica se o pokémon está nocauteado.
         if alvo.nocauteado:
             print(f"{alvo.nome} está nocauteado! Use um Reviver.")

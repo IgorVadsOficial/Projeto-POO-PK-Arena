@@ -255,17 +255,30 @@ class Batalha:
 
             if escolha == "1":
 
+                with console.status(
+                    "[cyan]Preparando ataque...[/cyan]", spinner="dots"
+                ):
+                    sleep(1)
+
                 if self.selecionar_habilidade(treinador):
                     return
 
             elif escolha == "2":
 
                 if self.selecionar_troca(treinador):
+                    with console.status(
+                        "[cyan]Troca de Pokémon concluída...[/cyan]", spinner="dots"
+                    ):
+                        sleep(1)
                     return
 
             elif escolha == "3":
 
                 if self.selecionar_item(treinador):
+                    with console.status(
+                        "[cyan]Uso do item concluído...[/cyan]", spinner="dots"
+                    ):
+                        sleep(1)
                     return
 
             elif escolha == "4":
@@ -282,6 +295,10 @@ class Batalha:
                 self.__vencedor = self.__adversario
                 self.__finalizada = True
 
+                with console.status(
+                    "[cyan]Finalizando a batalha...[/cyan]", spinner="dots"
+                ):
+                    sleep(1)
                 return
 
             else:
@@ -432,10 +449,20 @@ class Batalha:
             self.verificar_vencedor()
 
             if not self.__finalizada:
+                with console.status(
+                    "[cyan]Preparando o próximo Pokémon...[/cyan]", spinner="dots"
+                ):
+                    sleep(2)
+
                 for treinador in self.__participantes:
                     if defensor in treinador.pokemons:
                         self.preparar_proximo_pokemon(treinador)
                         break
+
+        with console.status(
+            f"[cyan]Ataque de {atacante.nome} concluído...[/cyan]", spinner="dots"
+        ):
+            sleep(2)
 
         return True
 
@@ -552,6 +579,11 @@ class Batalha:
                 expand=False,
             )
         )
+
+        with console.status(
+            "[cyan]Preparando o próximo Pokémon...[/cyan]", spinner="dots"
+        ):
+            sleep(2)
 
         if treinador == self.__jogador:
 

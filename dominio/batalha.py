@@ -73,25 +73,25 @@ atacante_atual: Treinador,finalizada: bool,):
         self.__turno_atual = atacante_atual
         self.__finalizada = finalizada
         
-        @property
-        def turnos(self):
-            return self.__turnos
+    @property
+    def turnos(self):
+        return self.__turnos
         
-        @property
-        def participantes(self):
-            return self.__participantes
+    @property
+    def participantes(self):
+        return self.__participantes
         
-        @property
-        def pokemons_ativos(self):
-            return self.__pokemons_ativos
+    @property
+    def pokemons_ativos(self):
+        return self.__pokemons_ativos
         
-        @property
-        def atacante_atual(self):
-            return self.__turno_atual
+    @property
+    def atacante_atual(self):
+        return self.__turno_atual
         
-        @property
-        def finalizada(self):
-            return self.__finalizada
+    @property
+    def finalizada(self):
+        return self.__finalizada
 
     def iniciar_batalha(self):
         self.__turnos = 0

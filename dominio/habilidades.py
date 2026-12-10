@@ -107,7 +107,7 @@ class Habilidade():
 
     @pp_custo.setter
     def pp_custo(self, valor_pp_custo):
-        self.__pp_custo == valor_pp_custo
+        self.__pp_custo = valor_pp_custo
 
 
 # Preenchendo habilidades: NOME --> TIPO --> CAREGORIA --> PODER --> PRECISAO --> PP
@@ -128,7 +128,7 @@ trovao = Habilidade("Trovão", "eletrico", "ataque especial", 110, 70, 10)
 esfera_eletrica = Habilidade("Esfera Elétrica", "eletrico", "ataque especial", 80, 100, 10)
 
 # ===== HABILIDADES DO TIPO FOGO =====
-brasa = Habilidade("Brasa", "fogo", "dano", 40, 100, 30)
+brasa = Habilidade("Brasa", "fogo", "ataque especial", 40, 100, 30)
 presa_de_fogo = Habilidade("Presa de Fogo", "fogo", "ataque especial", 65, 100, 20)
 lanca_chamas = Habilidade("Lança-Chamas", "fogo", "ataque especial", 90, 100, 15)
 giro_de_fogo = Habilidade("Giro de Fogo", "fogo", "ataque especial", 35, 85, 15)

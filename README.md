@@ -1,99 +1,107 @@
-# Arena PK
+# ⚔️ Arena PK
 
-Arena PK é um jogo de batalhas Pokémon por turnos, desenvolvido em Python como
-projeto final da disciplina de Programação Orientada a Objetos (POO). A proposta
-é construir uma experiência de batalha com treinadores,
-habilidades, itens e ginásios, usando Rich para uma interface interativa no
-terminal.
+Arena PK é um projeto em Python baseado em batalhas Pokémon por turnos,
+desenvolvido como trabalho final da disciplina de Programação Orientada a
+Objetos (POO).
 
-> **Status:** projeto em desenvolvimento. A interface e o fluxo completo do
-> jogo ainda estão sendo construídos.
+O projeto separa as regras do domínio da interface: os módulos em `dominio/`
+implementam Pokémon, treinadores, habilidades, itens e o fluxo de batalha,
+enquanto `jogo.py` está reservado para uma futura interface do jogo.
 
-## Objetivos do projeto
+> **Status:** domínio e demonstração de batalha implementados. Fluxos
+> adicionais, como interface gráfica ou textual completa, ainda estão em
+> desenvolvimento.
 
-- Aplicar conceitos de POO em um jogo funcional.
-- Usar o diagrama UML como referência para o modelo de domínio.
-- Criar uma interface no terminal com Rich, mantendo as regras do jogo separadas
-  da apresentação.
-- Organizar o projeto em módulos e documentar sua evolução.
+## ✨ Funcionalidades atuais
 
-## Como será o jogo
+- Criação e validação de treinadores e equipes.
+- Equipes com até 6 Pokémon e um Pokémon ativo.
+- Adição, remoção e seleção de Pokémon.
+- Atributos de combate, HP e estado de nocaute.
+- Habilidades físicas e especiais com PP, poder e cálculo de dano.
+- Habilidades de cura.
+- Itens de cura, reviver e restauração de PP.
+- Batalhas por turnos entre jogador e adversário controlado pelo computador.
+- Ataque, troca de Pokémon, uso de itens e desistência.
+- Verificação automática de vencedor e finalização da batalha.
 
-O jogador participa de batalhas por turnos, escolhe Pokémon e habilidades,
-gerencia itens e enfrenta líderes de ginásio. A batalha acompanha o treinador desafiante, os Pokémon ativos e o turno atual; o ginásio relaciona o líder,
-o desafiante e a insígnia em disputa.
+## 🎮 Como funciona
 
-## Diagrama UML
+Cada batalha recebe dois treinadores e um Pokémon ativo para cada participante.
+Durante o turno do jogador, o menu permite atacar, trocar de Pokémon, usar um
+item ou desistir. O adversário escolhe suas ações automaticamente.
 
-O diagrama de classes que orienta o projeto está em
-[docs/UML.png](docs/UML.png). O código do domínio deve permanecer coerente com
-esse modelo.
+O vencedor é determinado quando o oponente perde todos os Pokémon utilizáveis.
+A batalha registra o número de turnos e informa o treinador vencedor ao terminar.
+
+## 🧩 Diagrama UML
+
+O diagrama de classes de referência está em
+[docs/UML.png](docs/UML.png). Ele orienta o modelo do domínio e continua sendo
+utilizado como referência para a evolução do projeto.
 
 | Classe ou interface | Responsabilidade |
 | --- | --- |
-| `Treinador` | Mantém a equipe, o Pokémon selecionado, o inventário e as insígnias. |
-| `Pokemon` | Representa um Pokémon, seus atributos de combate e suas habilidades. |
-| `Habilidade` | Define uma ação que pode ser executada durante a batalha. |
-| `Item` | Classe abstrata para itens que podem ser usados em um Pokémon. |
-| `Atacavel` | Interface para objetos que recebem dano e podem estar vivos. |
-| `Batalha` | Controla participantes, Pokémon ativos, turnos e ações de combate. |
-| `Ginasio` | Organiza o desafio entre líder e desafiante e a concessão da insígnia. |
+| `Atacavel` | Interface abstrata para objetos que recebem dano e podem ser nocauteados. |
+| `Pokemon` | Mantém atributos, HP, estado de nocaute, habilidades e tipos de combate. |
+| `Habilidade` | Representa ataques e cura, incluindo poder, categoria e PP. |
+| `Item` | Classe abstrata para itens utilizáveis em Pokémon. |
+| `PocaoDeCura` | Recupera uma quantidade fixa de HP. |
+| `Reviver` | Restaura um Pokémon nocauteado com parte do HP máximo. |
+| `Elixir` | Restaura PP de uma habilidade. |
+| `Treinador` | Mantém nome, equipe, Pokémon atual e inventário. |
+| `Batalha` | Controla participantes, turnos, ações e vencedor. |
 
-O modelo aplica encapsulamento, herança, abstração, polimorfismo e associações
-entre objetos. A interface com Rich deve chamar as classes do domínio, sem
-concentrar as regras de combate no menu ou na apresentação visual.
+O projeto aplica encapsulamento, herança, abstração e polimorfismo. As classes
+do domínio não dependem da interface para executar suas regras.
 
-## Tecnologias
-
-- **Python 3.9 ou superior**
-- **Rich** para estilos, formatação e elementos visuais no terminal
-- **Git e GitHub** para controle de versão e colaboração
-
-## Organização
+## 📁 Estrutura do projeto
 
 ```text
 .
-├── dominio/              # Classes e regras do jogo, sem dependência da interface
-│   ├── batalha.py
-│   ├── demo.py
-│   ├── habilidades.py
-│   ├── itens.py
-│   ├── pokemon.py
-│   └── treinador.py
+├── dominio/
+│   ├── batalha.py         # Fluxo e ações da batalha
+│   ├── demo.py            # Demonstração executável da batalha
+│   ├── habilidades.py     # Classe e catálogo de habilidades
+│   ├── itens.py           # Classe abstrata e itens disponíveis
+│   ├── pokemon.py         # Interface Atacavel e classe Pokemon
+│   └── treinador.py       # Treinador e gerenciamento da equipe
 ├── docs/
-│   └── UML.png           # Diagrama de classes
-├── diarios/              # Diários individuais do projeto
-├── jogo.py               # Ponto de entrada da interface com Rich
+│   └── UML.png            # Diagrama de classes
+├── diarios/               # Diários individuais do projeto
+├── jogo.py                # Futuro ponto de entrada da interface
+├── LICENSE
 └── README.md
 ```
 
-## Preparação do ambiente
+## 🛠️ Tecnologias
 
-Com Python instalado, crie e ative um ambiente virtual e instale o Rich:
+- **Python 3.9 ou superior**
+- Módulos padrão da biblioteca Python
+- **Git e GitHub** para controle de versão e colaboração
+
+Não há dependências externas obrigatórias para executar o domínio atual.
+
+## ▶️ Executando a demonstração
+
+Na raiz do projeto, execute:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install rich
+python3 dominio/demo.py
 ```
 
-No Windows, ative o ambiente com:
+No Windows, utilize:
 
 ```powershell
-.venv\Scripts\Activate.ps1
+python dominio\demo.py
 ```
 
-Execute a demonstração atual a partir da raiz do projeto:
+A demonstração cria Ash e Brock, inicia uma batalha com Pikachu, Bulbassauro,
+Geodude e Squirtle e solicita as ações do jogador pelo terminal.
 
-```bash
-python jogo.py
-```
+O arquivo `jogo.py` está vazio no estado atual e não inicia o jogo sozinho.
 
-Na interface atual, é possível iniciar o fluxo inicial do jogo, testar
-habilidades e sair do menu. O conteúdo exibido pelo terminal é apresentado com
-recursos de formatação do Rich, como texto colorido e estilos em negrito.
-
-## Equipe
+## 👥 Equipe
 
 - [Igor Vinicius](https://github.com/IgorVadsOficial)
 - [Guilherme Bernardo](https://github.com/Guilherme-Souza-DTC)

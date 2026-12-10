@@ -15,3 +15,12 @@ Resposta (resumo): A resposta listou os quatro itens que restauram PP no FireRed
 O que entendi: Quais são os itens que tem a função de restaurar o uso das habilidades, resolvi focar no Elixir.
 O que mudei: Me deu a ideia de criar a class item "Elixir" no treinador.py.
 Como verifiquei: eu não fiz a verificação ainda, vou esperar rodar a demo para fazer o teste. 
+
+=== Entrada 3 ============================================
+Data e hora: 10/12/2026, [Não informa.]
+Ferramenta e modelo: Claude (claude.ai), Claude Sonnet 5.5, conversa nova.
+Prompt (literal): "Quais são as principais funções de rich?"
+Resposta (resumo): Listou suas principais funcionalidades, com exemplos curtos de código: print/Console (cores, estilos, log com timestamp),Rule, Table, barras de progresso (track/Progress), Panel, Syntax (realce de código), Markdown, Traceback (erros mais detalhados), Tree, Live/Status (spinners e atualização em tempo real) e extras (pretty/inspect, Columns/Layout, RichHandler, Prompt). 
+O que entendi: Que seria útil para o meu projeto Table, Progress, Console, Rule, Panel e Prompt
+O que mudei: Eu fiz adição de rich no batalha.py e no demo.py [commit 3c99c0d2a0eb858e3046aaf26ccb0e6a200232f9] e [commit 49bc9344b8539f588f6848a2c6226d5913ea3195]
+Como verifiquei: verifiquei executando a demo.py e vendo se as mudanças visuais estavam sendo demostradas no terminal.

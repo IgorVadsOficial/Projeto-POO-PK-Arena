@@ -39,7 +39,7 @@ class Pokemon(Atacavel):
     def receber_dano(self, dano:int):
         self.hp = self.hp - dano
 
-        if self.hp < 0:     # Se o HP for menor que zero, o Pokmeon é nocauteado
+        if self.hp <= 0:     # Se o HP for menor que zero, o Pokmeon é nocauteado
             self.hp = 0
             self.nocauteado = True
 

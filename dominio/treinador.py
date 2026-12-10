@@ -2,7 +2,7 @@ from pokemon import *
 from itens import *
 
 class Treinador:
-    def __init__(self,nome: str, insignias: int, inventario: list[Item], pokemons: list[Pokemon],pokemon_atual: Pokemon,):
+    def __init__(self,nome: str, inventario: list[Item], pokemons: list[Pokemon],pokemon_atual: Pokemon,):
         # Verifica e avisa se o nome está vazio.
         if nome is None or nome.strip() == "":
             raise ValueError("O nome do treinador não pode ficar vazio.")
@@ -14,8 +14,6 @@ class Treinador:
             raise ValueError("O Pokémon atual deve pertencer à equipe.")
 
         self.__nome = nome
-        # O max(0, insignias) impede que a quantidade de insignias fique abaixo de 0.
-        self.__insignias = max(0, insignias)
         self.__inventario = inventario
         self.__pokemons = pokemons
         self.__pokemon_atual = pokemon_atual
@@ -47,17 +45,6 @@ class Treinador:
     @property
     def pokemons(self):
         return self.__pokemons
-
-    @property
-    def insignias(self):
-        return self.__insignias
-
-    @insignias.setter
-    def insignias(self, valor: int):
-        # Verifica e avisa que a quantide de insignias não pode ficar abaixo de 0.
-        if valor < 0:
-            raise ValueError("A quantidade de insignias não pode ser negativa.")
-        self.__insignias = valor
 
     # Se o treinador não tiver com o pokémon, o pókemon que ele selecionou é adicionado á lista de pokémons.
     def adicionar_pokemon(self, p: Pokemon):

@@ -118,7 +118,7 @@ class Treinador:
             self.pokemon_atual = p
             return True
 
-    def usar_item(self, item: Item, habilidade: Habilidade = None):
+    def usar_item(self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None):
         # Se o item não tiver no inventario é avisado.
         if item not in self.inventario:
             print("Este item não está no inventário.")
@@ -129,13 +129,21 @@ class Treinador:
             print("Este item acabou.")
             return False
 
-        # Impede o uso do item quando não há um Pokémon atual para receber seu efeito.
-        if self.pokemon_atual is None:
+        # Usa o Pokémon atual por padrão, mas permite escolher um aliado da equipe.
+        if alvo is None:
+            alvo = self.pokemon_atual
+
+        # Impede o uso do item quando não há um Pokémon para receber seu efeito.
+        if alvo is None:
             print("Nenhum Pokémon está selecionado.")
             return False
 
-        # Tenta aplicar o item ao Pokémon atual; se o item retornar False, o uso falhou e ele não será removido do inventário.
-        usado = item.usar(self.pokemon_atual, habilidade)
+        if alvo not in self.pokemons:
+            print("Este Pokémon não pertence à sua equipe.")
+            return False
+
+        # Tenta aplicar o item ao alvo; se o item retornar False, o uso falhou e ele não será removido do inventário.
+        usado = item.usar(alvo, habilidade)
         if usado is False:
             return False
 

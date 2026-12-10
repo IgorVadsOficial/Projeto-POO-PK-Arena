@@ -263,14 +263,17 @@ batalha_misty = Batalha(
     finalizada=False,
 )
 
-console.print(
-    Panel(
-        "[bold yellow]DEMO DE BATALHA[/bold yellow]",
-        border_style="yellow",
-        expand=False,
-    )
-)
 
+
+console.print(
+            Align.center(
+                Panel(
+                    Align.center("[bold yellow]DEMO BATALHA POKÉMON![/bold yellow]"),
+                    border_style="yellow",
+                    width=80,
+                )
+            )
+        )
 while True:
     opcoes = Table(show_header=True, header_style="bold cyan", show_lines=True)
     opcoes.add_column("Opção", justify="center", style="bold")

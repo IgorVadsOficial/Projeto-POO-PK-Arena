@@ -3,24 +3,40 @@ from habilidades import *
 from treinador import *
 from batalha import *
 from itens import *
+from rich.console import Console
+from rich.panel import Panel
+from rich.prompt import Prompt
+from rich.table import Table
+
+console = Console()
 
 arranhao_pikachu = Habilidade("Arranhão", "normal", "ataque", 40, 100, 35)
-choque_do_trovao_pikachu = Habilidade("Choque do Trovão", "eletrico", "ataque especial", 40, 100, 30)
+choque_do_trovao_pikachu = Habilidade(
+    "Choque do Trovão", "eletrico", "ataque especial", 40, 100, 30
+)
 cauda_de_ferro_pikachu = Habilidade("Cauda de Ferro", "aco", "ataque", 100, 75, 15)
 raio_pikachu = Habilidade("Raio", "eletrico", "ataque especial", 90, 100, 15)
 
 investida_bulbassauro = Habilidade("Investida", "normal", "ataque", 40, 100, 35)
-chicote_de_vinha_bulbassauro = Habilidade("Chicote de Vinha", "grama", "ataque", 45, 100, 25)
+chicote_de_vinha_bulbassauro = Habilidade(
+    "Chicote de Vinha", "grama", "ataque", 45, 100, 25
+)
 acido_bulbassauro = Habilidade("Ácido", "veneno", "ataque especial", 40, 100, 30)
 folha_navalha_bulbassauro = Habilidade("Folha Navalha", "grama", "ataque", 55, 95, 25)
 
 investida_squirtle = Habilidade("Investida", "normal", "ataque", 40, 100, 35)
-jato_de_agua_squirtle = Habilidade("Jato d'Água", "agua", "ataque especial", 40, 100, 25)
+jato_de_agua_squirtle = Habilidade(
+    "Jato d'Água", "agua", "ataque especial", 40, 100, 25
+)
 mordida_squirtle = Habilidade("Mordida", "sombrio", "ataque", 60, 100, 25)
 hidro_bomba_squirtle = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 5)
 
-lancamento_de_pedras_geodude = Habilidade("Lançamento de Pedras", "pedra", "ataque", 50, 90, 15)
-deslizamento_de_pedras_geodude = Habilidade("Deslizamento de Pedras", "pedra", "ataque", 75, 90, 10)
+lancamento_de_pedras_geodude = Habilidade(
+    "Lançamento de Pedras", "pedra", "ataque", 50, 90, 15
+)
+deslizamento_de_pedras_geodude = Habilidade(
+    "Deslizamento de Pedras", "pedra", "ataque", 75, 90, 10
+)
 terremoto_geodude = Habilidade("Terremoto", "terrestre", "ataque", 100, 100, 10)
 pancada_brusca_geodude = Habilidade("Pancada Brusca", "normal", "ataque", 80, 75, 20)
 
@@ -30,16 +46,26 @@ investida_pidgey = Habilidade("Investida", "normal", "ataque", 40, 100, 35)
 corte_pidgey = Habilidade("Corte", "normal", "ataque", 70, 100, 20)
 
 brasa_charmander = Habilidade("Brasa", "fogo", "ataque especial", 40, 100, 30)
-presa_de_fogo_charmander = Habilidade("Presa de Fogo", "fogo", "ataque especial", 65, 100, 20)
-lanca_chamas_charmander = Habilidade("Lança-Chamas", "fogo", "ataque especial", 90, 100, 15)
-giro_de_fogo_charmander = Habilidade("Giro de Fogo", "fogo", "ataque especial", 35, 85, 15)
+presa_de_fogo_charmander = Habilidade(
+    "Presa de Fogo", "fogo", "ataque especial", 65, 100, 20
+)
+lanca_chamas_charmander = Habilidade(
+    "Lança-Chamas", "fogo", "ataque especial", 90, 100, 15
+)
+giro_de_fogo_charmander = Habilidade(
+    "Giro de Fogo", "fogo", "ataque especial", 35, 85, 15
+)
 
 jato_de_agua_psyduck = Habilidade("Jato d'Água", "agua", "ataque especial", 40, 100, 25)
-pistola_de_agua_psyduck = Habilidade("Pistola d'Água", "agua", "ataque especial", 40, 100, 25)
+pistola_de_agua_psyduck = Habilidade(
+    "Pistola d'Água", "agua", "ataque especial", 40, 100, 25
+)
 mordida_psyduck = Habilidade("Mordida", "sombrio", "ataque", 60, 100, 25)
 cabecada_psyduck = Habilidade("Cabeçada", "normal", "ataque", 70, 100, 15)
 
-pistola_de_agua_staryu = Habilidade("Pistola d'Água", "agua", "ataque especial", 40, 100, 25)
+pistola_de_agua_staryu = Habilidade(
+    "Pistola d'Água", "agua", "ataque especial", 40, 100, 25
+)
 cauda_dagua_staryu = Habilidade("Cauda d'Água", "agua", "ataque", 90, 90, 10)
 hidro_bomba_staryu = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 5)
 recuperacao_staryu = Habilidade("Recuperação", "normal", "cura", 0.5, 0, 10)
@@ -58,7 +84,12 @@ pikachu = Pokemon(
     ataque_especial=50,
     defesa_especial=40,
     velocidade=90,
-    habilidades=[arranhao_pikachu, choque_do_trovao_pikachu, cauda_de_ferro_pikachu, raio_pikachu],
+    habilidades=[
+        arranhao_pikachu,
+        choque_do_trovao_pikachu,
+        cauda_de_ferro_pikachu,
+        raio_pikachu,
+    ],
 )
 
 bulbassauro = Pokemon(
@@ -70,7 +101,12 @@ bulbassauro = Pokemon(
     ataque_especial=65,
     defesa_especial=65,
     velocidade=45,
-    habilidades=[investida_bulbassauro, chicote_de_vinha_bulbassauro, acido_bulbassauro, folha_navalha_bulbassauro],
+    habilidades=[
+        investida_bulbassauro,
+        chicote_de_vinha_bulbassauro,
+        acido_bulbassauro,
+        folha_navalha_bulbassauro,
+    ],
 )
 
 squirtle = Pokemon(
@@ -82,7 +118,12 @@ squirtle = Pokemon(
     ataque_especial=50,
     defesa_especial=64,
     velocidade=43,
-    habilidades=[investida_squirtle, jato_de_agua_squirtle, mordida_squirtle, hidro_bomba_squirtle],
+    habilidades=[
+        investida_squirtle,
+        jato_de_agua_squirtle,
+        mordida_squirtle,
+        hidro_bomba_squirtle,
+    ],
 )
 
 geodude = Pokemon(
@@ -94,7 +135,12 @@ geodude = Pokemon(
     ataque_especial=30,
     defesa_especial=30,
     velocidade=20,
-    habilidades=[lancamento_de_pedras_geodude, deslizamento_de_pedras_geodude, terremoto_geodude, pancada_brusca_geodude],
+    habilidades=[
+        lancamento_de_pedras_geodude,
+        deslizamento_de_pedras_geodude,
+        terremoto_geodude,
+        pancada_brusca_geodude,
+    ],
 )
 
 pidgey = Pokemon(
@@ -118,7 +164,12 @@ charmander = Pokemon(
     ataque_especial=60,
     defesa_especial=50,
     velocidade=65,
-    habilidades=[brasa_charmander, presa_de_fogo_charmander, lanca_chamas_charmander, giro_de_fogo_charmander],
+    habilidades=[
+        brasa_charmander,
+        presa_de_fogo_charmander,
+        lanca_chamas_charmander,
+        giro_de_fogo_charmander,
+    ],
 )
 
 psyduck = Pokemon(
@@ -130,7 +181,12 @@ psyduck = Pokemon(
     ataque_especial=65,
     defesa_especial=50,
     velocidade=55,
-    habilidades=[jato_de_agua_psyduck, pistola_de_agua_psyduck, mordida_psyduck, cabecada_psyduck],
+    habilidades=[
+        jato_de_agua_psyduck,
+        pistola_de_agua_psyduck,
+        mordida_psyduck,
+        cabecada_psyduck,
+    ],
 )
 
 staryu = Pokemon(
@@ -142,7 +198,12 @@ staryu = Pokemon(
     ataque_especial=70,
     defesa_especial=55,
     velocidade=85,
-    habilidades=[pistola_de_agua_staryu, cauda_dagua_staryu, hidro_bomba_staryu, recuperacao_staryu],
+    habilidades=[
+        pistola_de_agua_staryu,
+        cauda_dagua_staryu,
+        hidro_bomba_staryu,
+        recuperacao_staryu,
+    ],
 )
 
 starmie = Pokemon(
@@ -154,7 +215,12 @@ starmie = Pokemon(
     ataque_especial=100,
     defesa_especial=85,
     velocidade=115,
-    habilidades=[jato_de_agua_starmie, hidro_bomba_starmie, cauda_dagua_starmie, recuperacao_starmie],
+    habilidades=[
+        jato_de_agua_starmie,
+        hidro_bomba_starmie,
+        cauda_dagua_starmie,
+        recuperacao_starmie,
+    ],
 )
 
 ash = Treinador(
@@ -197,15 +263,31 @@ batalha_misty = Batalha(
     finalizada=False,
 )
 
-print("============= DEMO DE BATALHA =============")
+console.print(
+    Panel(
+        "[bold yellow]DEMO DE BATALHA[/bold yellow]",
+        border_style="yellow",
+        expand=False,
+    )
+)
 
 while True:
-    print("\nQuem você quer enfrentar?")
-    print("1 - Brock")
-    print("2 - Misty")
-    print("3 - Encerrar demo")
+    opcoes = Table(show_header=True, header_style="bold cyan", show_lines=True)
+    opcoes.add_column("Opção", justify="center", style="bold")
+    opcoes.add_column("Adversário", style="white")
+    opcoes.add_row("1", "Brock")
+    opcoes.add_row("2", "Misty")
+    opcoes.add_row("3", "Encerrar demo")
+    console.print(
+        Panel(
+            opcoes,
+            title="[bold]Quem você quer enfrentar?[/bold]",
+            border_style="cyan",
+            expand=False,
+        )
+    )
 
-    escolha = input("Escolha uma opção: ")
+    escolha = Prompt.ask("[bold]Escolha uma opção[/bold]", choices=["1", "2", "3"])
 
     if escolha == "1":
         batalha.iniciar_batalha()
@@ -214,7 +296,11 @@ while True:
         batalha_misty.iniciar_batalha()
         break
     elif escolha == "3":
-        print("Demo encerrada.")
+        console.print(
+            Panel(
+                "[bold yellow]Demo encerrada.[/bold yellow]",
+                border_style="yellow",
+                expand=False,
+            )
+        )
         break
-    else:
-        print("Opção inválida. Escolha 1, 2 ou 3.")

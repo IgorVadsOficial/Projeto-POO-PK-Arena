@@ -124,3 +124,6 @@ class Pokemon(Atacavel):
     @property
     def habilidades(self):
         return self.__habilidades
+
+    def __str__(self):
+        return f"Nome: {self.nome} | HP: {self.hp}/{self.hp_maximo}"

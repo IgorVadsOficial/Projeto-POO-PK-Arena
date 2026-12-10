@@ -3,9 +3,9 @@ Data e hora: 08/12/2026 – 21:03
 Ferramenta e modelo: ChatGPT – GPT-6, conversa nova.
 Prompt (literal): "Qual a diferença de raise ValueError e print no Python?"
 Resposta (resumo): Explicou que print() apenas exibe mensagens no terminal, sem interromper a execução do programa, enquanto raise ValueError gera uma exceção para indicar que um valor é inválido, interrompendo o fluxo normal do código.
-O que entendi: Que o "print" serve apenas para mensagens simples na tela já o "raise ValueError" é para dar mensagens de erros avisando que o valor é invalido.
-O que mudei: mudei os prints que eu tinha colocado na verificação do inicializador, no setter de pokemon_atual e no setter de insgnias para raise ValueError.
-Como verifiquei: eu não fiz a verificação na hora, vou esperar rodar a demo para fazer o teste.
+O que entendi: Que o "print" serve apenas para mensagens simples na tela já o "raise ValueError" é para dar mensagens de erros avisando que o valor é invalido. [commit 6c398333bc788af0a2116b7604ef2a15dd98c84c]
+O que mudei: Mdei os prints que eu tinha colocado na verificação do inicializador, no setter de pokemon_atual e no setter de insgnias para raise ValueError.
+Como verifiquei: Eu não fiz a verificação na hora, vou esperar rodar a demo para fazer o teste.
 
 === Entrada 2 ============================================
 Data e hora: 09/12/2026, [Não informa.]
@@ -13,8 +13,8 @@ Ferramenta e modelo: Claude (claude.ai), Claude Sonnet 5.5, conversa nova.
 Prompt (literal): "Quais os Itens do Pokemon Fire Red que restaura os pp?"
 Resposta (resumo): A resposta listou os quatro itens que restauram PP no FireRed: Ether (10 PP de um golpe), Max Ether (todo o PP de um golpe), Elixir (10 PP de todos os golpes) e Max Elixir (todo o PP de todos os golpes). Citou também itens relacionados: PP Up e PP Max, que só aumentam o PP máximo, e a Leppa Berry, que restaura PP apenas como item segurado em batalha.
 O que entendi: Quais são os itens que tem a função de restaurar o uso das habilidades, resolvi focar no Elixir.
-O que mudei: Me deu a ideia de criar a class item "Elixir" no treinador.py.
-Como verifiquei: eu não fiz a verificação ainda, vou esperar rodar a demo para fazer o teste. 
+O que mudei: Me deu a ideia de criar a class item "Elixir" no treinador.py. [commit a77a95242bc0f9ac0e3ef394cf7af77dd348ba0f]
+Como verifiquei: Eu não fiz a verificação ainda, vou esperar rodar a demo para fazer o teste. 
 
 === Entrada 3 ============================================
 Data e hora: 10/12/2026, [Não informa.]
@@ -23,4 +23,4 @@ Prompt (literal): "Quais são as principais funções de rich?"
 Resposta (resumo): Listou suas principais funcionalidades, com exemplos curtos de código: print/Console (cores, estilos, log com timestamp),Rule, Table, barras de progresso (track/Progress), Panel, Syntax (realce de código), Markdown, Traceback (erros mais detalhados), Tree, Live/Status (spinners e atualização em tempo real) e extras (pretty/inspect, Columns/Layout, RichHandler, Prompt). 
 O que entendi: Que seria útil para o meu projeto Table, Progress, Console, Rule, Panel e Prompt
 O que mudei: Eu fiz adição de rich no batalha.py e no demo.py [commit 3c99c0d2a0eb858e3046aaf26ccb0e6a200232f9] e [commit 49bc9344b8539f588f6848a2c6226d5913ea3195]
-Como verifiquei: verifiquei executando a demo.py e vendo se as mudanças visuais estavam sendo demostradas no terminal.
+Como verifiquei: Verifiquei executando a demo.py e vendo se as mudanças visuais estavam sendo demostradas no terminal.

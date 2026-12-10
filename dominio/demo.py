@@ -34,6 +34,21 @@ presa_de_fogo_charmander = Habilidade("Presa de Fogo", "fogo", "ataque especial"
 lanca_chamas_charmander = Habilidade("Lança-Chamas", "fogo", "ataque especial", 90, 100, 15)
 giro_de_fogo_charmander = Habilidade("Giro de Fogo", "fogo", "ataque especial", 35, 85, 15)
 
+jato_de_agua_psyduck = Habilidade("Jato d'Água", "agua", "ataque especial", 40, 100, 25)
+pistola_de_agua_psyduck = Habilidade("Pistola d'Água", "agua", "ataque especial", 40, 100, 25)
+mordida_psyduck = Habilidade("Mordida", "sombrio", "ataque", 60, 100, 25)
+cabecada_psyduck = Habilidade("Cabeçada", "normal", "ataque", 70, 100, 15)
+
+pistola_de_agua_staryu = Habilidade("Pistola d'Água", "agua", "ataque especial", 40, 100, 25)
+cauda_dagua_staryu = Habilidade("Cauda d'Água", "agua", "ataque", 90, 90, 10)
+hidro_bomba_staryu = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 5)
+recuperacao_staryu = Habilidade("Recuperação", "normal", "cura", 0.5, 0, 10)
+
+jato_de_agua_starmie = Habilidade("Jato d'Água", "agua", "ataque especial", 40, 100, 25)
+hidro_bomba_starmie = Habilidade("Hidro Bomba", "agua", "ataque especial", 110, 80, 5)
+cauda_dagua_starmie = Habilidade("Cauda d'Água", "agua", "ataque", 90, 90, 10)
+recuperacao_starmie = Habilidade("Recuperação", "normal", "cura", 0.5, 0, 10)
+
 pikachu = Pokemon(
     nome="Pikachu",
     tipos=["eletrico"],
@@ -106,6 +121,42 @@ charmander = Pokemon(
     habilidades=[brasa_charmander, presa_de_fogo_charmander, lanca_chamas_charmander, giro_de_fogo_charmander],
 )
 
+psyduck = Pokemon(
+    nome="Psyduck",
+    tipos=["agua"],
+    hp_maximo=50,
+    ataque=52,
+    defesa=48,
+    ataque_especial=65,
+    defesa_especial=50,
+    velocidade=55,
+    habilidades=[jato_de_agua_psyduck, pistola_de_agua_psyduck, mordida_psyduck, cabecada_psyduck],
+)
+
+staryu = Pokemon(
+    nome="Staryu",
+    tipos=["agua"],
+    hp_maximo=30,
+    ataque=45,
+    defesa=55,
+    ataque_especial=70,
+    defesa_especial=55,
+    velocidade=85,
+    habilidades=[pistola_de_agua_staryu, cauda_dagua_staryu, hidro_bomba_staryu, recuperacao_staryu],
+)
+
+starmie = Pokemon(
+    nome="Starmie",
+    tipos=["agua", "psiquico"],
+    hp_maximo=60,
+    ataque=75,
+    defesa=85,
+    ataque_especial=100,
+    defesa_especial=85,
+    velocidade=115,
+    habilidades=[jato_de_agua_starmie, hidro_bomba_starmie, cauda_dagua_starmie, recuperacao_starmie],
+)
+
 ash = Treinador(
     nome="Ash",
     inventario=[
@@ -123,6 +174,13 @@ brock = Treinador(
     pokemon_atual=geodude,
 )
 
+misty = Treinador(
+    nome="Misty",
+    inventario=[],
+    pokemons=[psyduck, staryu, starmie],
+    pokemon_atual=psyduck,
+)
+
 batalha = Batalha(
     turnos=1,
     participantes=[ash, brock],
@@ -131,5 +189,32 @@ batalha = Batalha(
     finalizada=False,
 )
 
+batalha_misty = Batalha(
+    turnos=1,
+    participantes=[ash, misty],
+    pokemons_ativos=[pikachu, psyduck],
+    atacante_atual=ash,
+    finalizada=False,
+)
+
 print("============= DEMO DE BATALHA =============")
-batalha.iniciar_batalha()
+
+while True:
+    print("\nQuem você quer enfrentar?")
+    print("1 - Brock")
+    print("2 - Misty")
+    print("3 - Encerrar demo")
+
+    escolha = input("Escolha uma opção: ")
+
+    if escolha == "1":
+        batalha.iniciar_batalha()
+        break
+    elif escolha == "2":
+        batalha_misty.iniciar_batalha()
+        break
+    elif escolha == "3":
+        print("Demo encerrada.")
+        break
+    else:
+        print("Opção inválida. Escolha 1, 2 ou 3.")

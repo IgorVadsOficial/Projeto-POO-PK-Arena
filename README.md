@@ -1,4 +1,4 @@
-# Arena PK
+# ⚔️ Arena PK
 
 Arena PK é um projeto em Python baseado em batalhas Pokémon por turnos,
 desenvolvido como trabalho final da disciplina de Programação Orientada a
@@ -12,7 +12,7 @@ enquanto `jogo.py` está reservado para uma futura interface do jogo.
 > adicionais, como interface gráfica ou textual completa, ainda estão em
 > desenvolvimento.
 
-## Funcionalidades atuais
+## ✨ Funcionalidades atuais
 
 - Criação e validação de treinadores e equipes.
 - Equipes com até 6 Pokémon e um Pokémon ativo.
@@ -25,7 +25,7 @@ enquanto `jogo.py` está reservado para uma futura interface do jogo.
 - Ataque, troca de Pokémon, uso de itens e desistência.
 - Verificação automática de vencedor e finalização da batalha.
 
-## Como funciona
+## 🎮 Como funciona
 
 Cada batalha recebe dois treinadores e um Pokémon ativo para cada participante.
 Durante o turno do jogador, o menu permite atacar, trocar de Pokémon, usar um
@@ -34,7 +34,7 @@ item ou desistir. O adversário escolhe suas ações automaticamente.
 O vencedor é determinado quando o oponente perde todos os Pokémon utilizáveis.
 A batalha registra o número de turnos e informa o treinador vencedor ao terminar.
 
-## Diagrama UML
+## 🧩 Diagrama UML
 
 O diagrama de classes de referência está em
 [docs/UML.png](docs/UML.png). Ele orienta o modelo do domínio e continua sendo
@@ -55,7 +55,7 @@ utilizado como referência para a evolução do projeto.
 O projeto aplica encapsulamento, herança, abstração e polimorfismo. As classes
 do domínio não dependem da interface para executar suas regras.
 
-## Estrutura do projeto
+## 📁 Estrutura do projeto
 
 ```text
 .
@@ -74,7 +74,7 @@ do domínio não dependem da interface para executar suas regras.
 └── README.md
 ```
 
-## Tecnologias
+## 🛠️ Tecnologias
 
 - **Python 3.9 ou superior**
 - Módulos padrão da biblioteca Python
@@ -82,7 +82,7 @@ do domínio não dependem da interface para executar suas regras.
 
 Não há dependências externas obrigatórias para executar o domínio atual.
 
-## Executando a demonstração
+## ▶️ Executando a demonstração
 
 Na raiz do projeto, execute:
 
@@ -101,7 +101,7 @@ Geodude e Squirtle e solicita as ações do jogador pelo terminal.
 
 O arquivo `jogo.py` está vazio no estado atual e não inicia o jogo sozinho.
 
-## Equipe
+## 👥 Equipe
 
 - [Igor Vinicius](https://github.com/IgorVadsOficial)
 - [Guilherme Bernardo](https://github.com/Guilherme-Souza-DTC)

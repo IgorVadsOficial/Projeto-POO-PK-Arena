@@ -3,6 +3,16 @@ from pokemon import *
 from habilidades import *
 from itens import *
 import random
+from time import sleep
+from rich import print
+from rich.table import Table
+from rich.progress import Progress
+from rich.console import Console
+from rich.rule import Rule
+from rich.panel import Panel
+from rich.align import Align
+from rich.prompt import Prompt
+
 
 class Batalha:
     def __init__(
@@ -21,19 +31,19 @@ class Batalha:
         # Verifica e avisa se tem a quantidade certa de pokemons ativos.
         if len(pokemons_ativos) != 2:
             raise ValueError("Deve haver um Pokémon ativo para cada treinador.")
-        
+
         # Verifica e avisa se o treinador está na batalha atual.
         if atacante_atual not in participantes:
             raise ValueError("O treinador atual deve participar da batalha.")
-        
+
         # Verifica se cada Pokémon ativo pertence à equipe do treinador correspondente.
         for i, treinador in enumerate(participantes):
             pokemon = pokemons_ativos[i]
 
             if pokemon not in treinador.pokemons:
                 raise ValueError("O Pokémon ativo não pertence à equipe.")
-            
-             # Verifica se o Pokémon ativo está nocauteado.
+
+            # Verifica se o Pokémon ativo está nocauteado.
             if pokemon.nocauteado or pokemon.hp <= 0:
                 raise ValueError("O Pokémon ativo está nocauteado.")
 
@@ -74,7 +84,7 @@ class Batalha:
     @property
     def vencedor(self):
         return self.__vencedor
-    
+
     # Executa o fluxo principal da batalha, alternando os turnos até definir um vencedor.
     def iniciar_batalha(self):
 
@@ -82,15 +92,32 @@ class Batalha:
         self.__turnos = 1
         self.__finalizada = False
 
-        print("\n================================")
-        print("       BATALHA POKÉMON!")
-        print("================================")
+        console.print(
+            Align.center(
+                Panel(
+                    Align.center("[bold yellow]BATALHA POKÉMON![/bold yellow]"),
+                    border_style="yellow",
+                    width=80,
+                )
+            )
+        )
 
         # No inicio do loop verifica se a partida foi finalizada.
         while not self.__finalizada:
 
             # Informa turno atual da partida.
-            print(f"\n========== TURNO {self.__turnos} ==========")
+
+            console.print()
+            console.print(
+                Rule(f"[bold cyan]TURNO {self.__turnos}[/bold cyan]", style="cyan"),
+                width=55,
+            )
+            passos = 20
+            with Progress(console=console, transient=True) as progresso:
+                tarefa = progresso.add_task("[cyan]Preparando turno...", total=passos)
+                for _ in range(passos):
+                    sleep(0.1)
+                    progresso.advance(tarefa)
 
             # Mostra os dados dos dois participantes.
             self.mostrar_status()
@@ -126,27 +153,44 @@ class Batalha:
     # Mostra na tela o estado dos treinadores, dos Pokémon ativos e das equipes.
     def mostrar_status(self):
 
-        print("\n----------- STATUS -----------")
+        print("\n")
+        console.print(
+            Rule("[bold green]STATUS[/bold green]", align="center", style="bold"),
+            width=55,
+        )
+
+        tabela = Table(show_lines=True)
+        tabela.add_column("Treinador", style="bold")
+        tabela.add_column("Pokémon", justify="center")
+        tabela.add_column("HP", justify="center")
+        tabela.add_column("Equipe", justify="left")
 
         for treinador in self.__participantes:
 
             pokemon = treinador.pokemon_atual
 
-            print(f"\nTreinador: {treinador.nome}")
-            print(f"Pokémon: {pokemon.nome}")
-            print(f"HP: {pokemon.hp}/{pokemon.hp_maximo}")
-
-            print("Equipe:")
+            equipe = []
 
             for p in treinador.pokemons:
                 if p.nocauteado or p.hp <= 0:
-                    estado = "Nocauteado"
+                    estado = "[red]Nocauteado[/red]"
                 else:
-                    estado = f"{p.hp}/{p.hp_maximo} HP"
+                    estado = f"[bold]{p.hp}/{p.hp_maximo}[/bold][bold red]HP[/bold red]"
 
-                print(f" - {p.nome}: {estado}")
+                equipe.append(f"{p.nome}: {estado}")
 
-        print("------------------------------")
+            tabela.add_row(
+                f"[bold green]{treinador.nome}[/bold green]",
+                f"[bold yellow]{pokemon.nome}[/bold yellow]",
+                f"[bold red]{pokemon.hp}/{pokemon.hp_maximo}[bold red]",
+                "\n".join(equipe),
+            )
+
+        console.print(tabela)
+
+        console.print(
+            Rule("[bold green]X[/bold green]", align="center", style="bold"), width=55
+        )
 
     # Verifica se um treinador ainda possui algum Pokémon vivo e não nocauteado.
     def treinador_tem_pokemons(self, treinador):
@@ -183,15 +227,31 @@ class Batalha:
 
         while not self.__finalizada:
 
-            print(f"\nTurno de {treinador.nome}")
-            print(f"Pokémon atual: {treinador.pokemon_atual.nome}")
+            menu = Table(show_header=False, box=None, padding=(0, 1))
+            menu.add_column("Opção", style="bold cyan", justify="center")
+            menu.add_column("Ação", style="white")
+            menu.add_row("1", "Atacar")
+            menu.add_row("2", "Trocar Pokémon")
+            menu.add_row("3", "Usar item")
+            menu.add_row("4", "Desistir")
 
-            print("\n1 - Atacar")
-            print("2 - Trocar Pokémon")
-            print("3 - Usar item")
-            print("4 - Desistir")
+            console.print()
+            console.print(
+                Panel(
+                    menu,
+                    title=f"[bold green]Turno de {treinador.nome}[/bold green]",
+                    subtitle=f"Pokémon atual: [bold]{treinador.pokemon_atual.nome}[/bold]",
+                    title_align="center",
+                    subtitle_align="center",
+                    border_style="green",
+                    expand=False,
+                    padding=(1, 4),
+                )
+            )
 
-            escolha = input("\nEscolha uma ação: ")
+            escolha = Prompt.ask(
+                "\n[bold]Escolha uma ação[/bold]", choices=["1", "2", "3", "4"]
+            )
 
             if escolha == "1":
 
@@ -210,7 +270,14 @@ class Batalha:
 
             elif escolha == "4":
 
-                print(f"\n{treinador.nome} desistiu da batalha!")
+                console.print(
+                    Panel(
+                        f"[bold red]{treinador.nome} desistiu da batalha![/bold red]",
+                        title="[bold red]DESISTÊNCIA[/bold red]",
+                        border_style="red",
+                        expand=False,
+                    )
+                )
 
                 self.__vencedor = self.__adversario
                 self.__finalizada = True
@@ -218,43 +285,62 @@ class Batalha:
                 return
 
             else:
-                print("Opção inválida!")
+                console.print(
+                    Panel("Opção inválida!", border_style="red", expand=False)
+                )
 
     # Lista as habilidades do Pokémon ativo e valida a habilidade escolhida pelo treinador.
     def selecionar_habilidade(self, treinador):
 
         pokemon = treinador.pokemon_atual
 
-        print("\n======= HABILIDADES =======")
+        console.print()
+        console.print(
+            Rule(
+                "[bold violet]HABILIDADES[/bold violet]", align="center", style="bold"
+            ),
+            width=55,
+        )
+
+        tabela = Table(show_header=True, header_style="bold")
+        tabela.add_column("#", style="bold cyan", justify="center")
+        tabela.add_column("Habilidade")
+        tabela.add_column("PP", justify="center")
 
         for i, habilidade in enumerate(pokemon.habilidades):
 
-            print(
-                f"{i + 1} - {habilidade.nome} "
-                f"(PP: {habilidade.pp_atual}/{habilidade.pp_maximo})"
+            # Sem PP suficiente: linha apagada e PP em vermelho.
+            if habilidade.pp_atual < habilidade.pp_custo:
+                nome = f"[bold]{habilidade.nome}[/bold]"
+                cor = "red"
+            else:
+                nome = habilidade.nome
+                proporcao = habilidade.pp_atual / habilidade.pp_maximo
+                cor = "green"
+
+            tabela.add_row(
+                str(i + 1),
+                nome,
+                f"[{cor}]{habilidade.pp_atual}/{habilidade.pp_maximo}[/{cor}]",
             )
 
-        entrada = input("\nEscolha uma habilidade: ")
-        
-        
-        # Verifica se o usúario digitou um número.
-        if not entrada.isdigit():
-            print("Digite um número válido!")
+        # Opção para voltar ao menu sem atacar.
+        tabela.add_row("0", "[bold]Voltar[/bold]", "")
+
+        console.print(tabela)
+
+        # O Prompt só aceita valores da lista, então não precisa validar na mão.
+        opcoes = [str(n) for n in range(len(pokemon.habilidades) + 1)]
+        entrada = Prompt.ask("[bold]Escolha uma habilidade[/bold]", choices=opcoes)
+
+        if entrada == "0":
             return False
 
-        escolha = int(entrada) - 1
-        
-        
-        # Verifica se a escolha é um número válido.
-        if escolha < 0 or escolha >= len(pokemon.habilidades):
-            print("Habilidade inválida!")
-            return False
+        habilidade = pokemon.habilidades[int(entrada) - 1]
 
-        habilidade = pokemon.habilidades[escolha]
-
-        # Verifica se pp suficiente para executar a habilidade.
+        # Verifica se há PP suficiente para executar a habilidade.
         if habilidade.pp_atual < habilidade.pp_custo:
-            print("PP insuficiente!")
+            console.print("[bold red]PP insuficiente![/bold red]")
             return False
 
         # Só se passar pelas verificações acontece a ação.
@@ -263,36 +349,66 @@ class Batalha:
     # Executa uma habilidade escolhida, aplicando-a ao alvo correto e gastando o PP necessário.
     def executar_ataque(self, habilidade):
 
-        # O primeiro Pokémon pega a vez de atacar, e o outro recebe o golpe.
         if self.__turno_atual == self.__jogador:
             atacante = self.__jogador.pokemon_atual
             defensor = self.__adversario.pokemon_atual
+            cor = "green"
         else:
             atacante = self.__adversario.pokemon_atual
             defensor = self.__jogador.pokemon_atual
+            cor = "red"
 
         # Verifica se o Pokémon atacante está nocauteado.
         if atacante.nocauteado or atacante.hp <= 0:
-            print("Este Pokémon está nocauteado!")
+            print("[bold red]Este Pokémon está nocauteado![/bold red]")
             return False
 
         # Verifica se o Pokémon defensor está nocauteado.
         if defensor.nocauteado or defensor.hp <= 0:
-            print("O Pokémon adversário está nocauteado!")
+            print("[bold blue]O Pokémon adversário está nocauteado![/bold blue]")
             return False
 
         # Confere se o Pokémon tem essa habilidade escolhida.
         if habilidade not in atacante.habilidades:
-            print("Este Pokémon não possui essa habilidade!")
+            print("[bold red]Este Pokémon não possui essa habilidade![/bold red]")
             return False
 
         # Confere se ainda existe PP de golpe para usar.
         if habilidade.pp_atual < habilidade.pp_custo:
-            print("PP insuficiente!")
+            print("[bold red]PP insuficiente![/bold red]")
             return False
 
+        # Cura e ataque têm ícone, cor e título diferentes.
+        if habilidade.categoria == "cura":
+            icone = ""
+            titulo = "CURA"
+            cor_golpe = "green"
+        else:
+            icone = ""
+            titulo = "ATAQUE"
+            cor_golpe = "yellow"
+
+        # Pausa entre a escolha da habilidade e a ação do Pokémon.
+        with console.status(
+            f"[cyan]{atacante.nome} está se preparando para {habilidade.nome}...",
+            spinner="dots",
+        ):
+            sleep(2.5)
+
         # Mostra na tela o golpe escolhido pelo atacante.
-        print(f"\n{atacante.nome} usou {habilidade.nome}!")
+        print(
+            Panel(
+                f"{icone} [bold {cor}]{atacante.nome}[/bold {cor}] usou "
+                f"[bold {cor_golpe}]{habilidade.nome}[/bold {cor_golpe}]!",
+                title=f"[bold {cor}]{titulo}[/bold {cor}]",
+                subtitle=f"[dim]PP: {habilidade.pp_atual}/{habilidade.pp_maximo}[/dim]",
+                title_align="center",
+                subtitle_align="right",
+                border_style=cor,
+                expand=False,
+                padding=(0, 3),
+            )
+        )
 
         # Habilidades de cura devem beneficiar o próprio Pokémon.
         if habilidade.categoria == "cura":
@@ -302,7 +418,16 @@ class Batalha:
 
         # Se o defensor foi nocauteado pelo golpe, verifica vencedor ou chama o próximo Pokémon.
         if defensor.nocauteado:
-            print(f"\n{defensor.nome} foi nocauteado!")
+            print(
+                Panel(
+                    f"[bold white]{defensor.nome}[/bold white] foi nocauteado!",
+                    title="[bold red]NOCAUTE[/bold red]",
+                    border_style="red",
+                    style="on grey11",
+                    expand=False,
+                    padding=(1, 4),
+                )
+            )
 
             self.verificar_vencedor()
 
@@ -317,29 +442,45 @@ class Batalha:
     # Lista todos os Pokémon da equipe e permite ao treinador escolher um substituto.
     def selecionar_troca(self, treinador):
 
-        print("\n======= EQUIPE =======")
+        console.print()
+        console.print(
+            Rule("[bold blue]EQUIPE[/bold blue]", align="center", style="bold"),
+            width=55,
+        )
+
+        tabela = Table(show_header=True, header_style="bold")
+        tabela.add_column("#", style="bold cyan", justify="right")
+        tabela.add_column("Pokémon")
+        tabela.add_column("Estado")
 
         for i, pokemon in enumerate(treinador.pokemons):
+
+            # Marca o Pokémon que já está em campo.
+            atual = (
+                " [dim](em campo)[/dim]" if pokemon is treinador.pokemon_atual else ""
+            )
+
             if pokemon.nocauteado or pokemon.hp <= 0:
-                estado = "Nocauteado"
+                nome = f"[dim]{pokemon.nome}[/dim]{atual}"
+                estado = "[red]Nocauteado[/red]"
             else:
-                estado = "Disponível"
+                nome = f"{pokemon.nome}{atual}"
+                estado = f"[green]Disponível[/green] [dim]({pokemon.hp}/{pokemon.hp_maximo} HP)[/dim]"
 
-            print(f"{i + 1} - {pokemon.nome} ({estado})")
+            tabela.add_row(str(i + 1), nome, estado)
 
-        entrada = input("\nEscolha um Pokémon: ")
+        # Opção para voltar ao menu sem trocar.
+        tabela.add_row("0", "[dim]Voltar[/dim]", "")
 
-        if not entrada.isdigit():
-            print("Digite um número válido!")
+        console.print(tabela)
+
+        opcoes = [str(n) for n in range(len(treinador.pokemons) + 1)]
+        entrada = Prompt.ask("[bold]Escolha um Pokémon[/bold]", choices=opcoes)
+
+        if entrada == "0":
             return False
 
-        escolha = int(entrada) - 1
-
-        if escolha < 0 or escolha >= len(treinador.pokemons):
-            print("Escolha inválida!")
-            return False
-
-        novo = treinador.pokemons[escolha]
+        novo = treinador.pokemons[int(entrada) - 1]
 
         return self.trocar_pokemon(novo)
 
@@ -356,24 +497,38 @@ class Batalha:
 
         # Verifica e avisa que o pokémon não está na equipe do treinador.
         if novo not in treinador.pokemons:
-            print("Este Pokémon não pertence à equipe!")
+            print("[bold red]Este Pokémon não pertence à equipe![/bold red]")
             return False
 
         # Verifica e avisa se o pokémon está disponivel.
         if novo.nocauteado or novo.hp <= 0:
-            print("Este Pokémon está nocauteado!")
+            print("[bold red]Este Pokémon está nocauteado![/bold red]")
             return False
 
         # Verifica se o novo pokémon não é o mesmo que já está em campo.
         if novo == self.__pokemons_ativos[indice]:
-            print("Este Pokémon já está ativo!")
+            print("[bold yellow]Este Pokémon já está ativo![/bold yellow]")
             return False
 
         treinador.selecionar_pokemon(novo)
 
         self.__pokemons_ativos[indice] = novo
 
-        print(f"\n{novo.nome} entrou na batalha!")
+        # Verde para o jogador, vermelho para o adversário.
+        cor = "green" if treinador == self.__jogador else "red"
+
+        print(
+            Panel(
+                f"[bold {cor}]{novo.nome}[/bold {cor}] entrou na batalha!",
+                title=f"[bold {cor}]TROCA[/bold {cor}]",
+                subtitle=f"[dim]{novo.hp}/{novo.hp_maximo} HP[/dim]",
+                title_align="left",
+                subtitle_align="right",
+                border_style=cor,
+                expand=False,
+                padding=(0, 3),
+            )
+        )
 
         return True
 
@@ -389,27 +544,38 @@ class Batalha:
             self.verificar_vencedor()
             return
 
-        print(f"\n{treinador.nome} precisa escolher outro Pokémon!")
+        print(
+            Panel(
+                f"[bold]{treinador.nome}[/bold] precisa escolher outro Pokémon.",
+                title="[bold yellow]POKÉMON NOCAUTEADO[/bold yellow]",
+                border_style="yellow",
+                expand=False,
+            )
+        )
 
         if treinador == self.__jogador:
 
-            while True:
+            tabela = Table(show_header=True, header_style="bold cyan", show_lines=True)
+            tabela.add_column("Opção", justify="center", style="bold")
+            tabela.add_column("Pokémon", style="green")
+            tabela.add_column("HP", justify="right")
 
-                for i, pokemon in enumerate(disponiveis):
-                    print(f"{i + 1} - {pokemon.nome}")
+            for i, pokemon in enumerate(disponiveis, start=1):
+                tabela.add_row(
+                    str(i), pokemon.nome, f"{pokemon.hp}/{pokemon.hp_maximo}"
+                )
 
-                entrada = input("Escolha seu próximo Pokémon: ")
-
-                if not entrada.isdigit():
-                    print("Digite um número válido!")
-                else:
-                    escolha = int(entrada) - 1
-
-                    if 0 <= escolha < len(disponiveis):
-                        novo = disponiveis[escolha]
-                        break
-
-                    print("Escolha inválida!")
+            print(tabela)
+            opcoes = [str(i) for i in range(1, len(disponiveis) + 1)]
+            escolha = (
+                int(
+                    Prompt.ask(
+                        "[bold]Escolha seu próximo Pokémon[/bold]", choices=opcoes
+                    )
+                )
+                - 1
+            )
+            novo = disponiveis[escolha]
 
         else:
             novo = random.choice(disponiveis)
@@ -424,7 +590,16 @@ class Batalha:
 
         self.__pokemons_ativos[indice] = novo
 
-        print(f"{novo.nome} entrou na batalha!")
+        cor = "green" if treinador == self.__jogador else "red"
+        print(
+            Panel(
+                f"[bold {cor}]{novo.nome}[/bold {cor}] entrou na batalha!",
+                title=f"[bold {cor}]NOVO POKÉMON[/bold {cor}]",
+                subtitle=f"[dim]{novo.hp}/{novo.hp_maximo} HP[/dim]",
+                border_style=cor,
+                expand=False,
+            )
+        )
 
     # Lista os itens disponíveis no inventário e permite escolher um item e, quando necessário, um alvo.
     def selecionar_item(self, treinador):
@@ -435,25 +610,31 @@ class Batalha:
                 inventario.append(item)
 
         if not inventario:
-            print("Seu inventário está vazio!")
+            print(
+                Panel(
+                    "Seu inventário está vazio!",
+                    title="[bold yellow]INVENTÁRIO[/bold yellow]",
+                    border_style="yellow",
+                    expand=False,
+                )
+            )
             return False
 
-        print("\n======= INVENTÁRIO =======")
+        tabela = Table(
+            title="Inventário",
+            show_header=True,
+            header_style="bold cyan",
+            show_lines=True,
+        )
+        tabela.add_column("Opção", justify="center", style="bold")
+        tabela.add_column("Item", style="green")
+        tabela.add_column("Quantidade", justify="right")
+        for i, item in enumerate(inventario, start=1):
+            tabela.add_row(str(i), type(item).__name__, str(item.quantidade))
+        print(tabela)
 
-        for i, item in enumerate(inventario):
-            print(f"{i + 1} - {type(item).__name__} (Quantidade: {item.quantidade})")
-
-        entrada = input("\nEscolha um item: ")
-
-        if not entrada.isdigit():
-            print("Digite um número válido!")
-            return False
-
-        escolha = int(entrada) - 1
-
-        if escolha < 0 or escolha >= len(inventario):
-            print("Item inválido!")
-            return False
+        opcoes = [str(i) for i in range(1, len(inventario) + 1)]
+        escolha = int(Prompt.ask("[bold]Escolha um item[/bold]", choices=opcoes)) - 1
 
         item = inventario[escolha]
 
@@ -464,29 +645,34 @@ class Batalha:
         # inclusive quando ele não é o Pokémon ativo.
         if isinstance(item, Reviver):
             nocauteados = [
-                pokemon for pokemon in treinador.pokemons
+                pokemon
+                for pokemon in treinador.pokemons
                 if pokemon.nocauteado or pokemon.hp <= 0
             ]
 
             if not nocauteados:
-                print("Nenhum Pokémon da equipe está nocauteado.")
+                print(
+                    Panel(
+                        "Nenhum Pokémon da equipe está nocauteado.",
+                        border_style="yellow",
+                        expand=False,
+                    )
+                )
                 return False
 
-            print("\n===== ESCOLHA UM POKÉMON NOCAUTEADO =====")
-            for i, pokemon in enumerate(nocauteados):
-                print(f"{i + 1} - {pokemon.nome}")
-
-            entrada_alvo = input("\nEscolha o Pokémon: ")
-
-            if not entrada_alvo.isdigit():
-                print("Digite um número válido!")
-                return False
-
-            escolha_alvo = int(entrada_alvo) - 1
-
-            if escolha_alvo < 0 or escolha_alvo >= len(nocauteados):
-                print("Pokémon inválido!")
-                return False
+            tabela_alvos = Table(
+                title="Pokémon nocauteados", show_header=True, header_style="bold cyan"
+            )
+            tabela_alvos.add_column("Opção", justify="center", style="bold")
+            tabela_alvos.add_column("Pokémon", style="red")
+            for i, pokemon in enumerate(nocauteados, start=1):
+                tabela_alvos.add_row(str(i), pokemon.nome)
+            print(tabela_alvos)
+            opcoes_alvo = [str(i) for i in range(1, len(nocauteados) + 1)]
+            escolha_alvo = (
+                int(Prompt.ask("[bold]Escolha o Pokémon[/bold]", choices=opcoes_alvo))
+                - 1
+            )
 
             alvo = nocauteados[escolha_alvo]
 
@@ -495,35 +681,77 @@ class Batalha:
 
             pokemon = treinador.pokemon_atual
 
-            for i, h in enumerate(pokemon.habilidades):
-                print(f"{i + 1} - {h.nome} (PP: {h.pp_atual}/{h.pp_maximo})")
-
-            entrada_habilidade = input("Escolha a habilidade: ")
-
-            if not entrada_habilidade.isdigit():
-                print("Digite um número válido!")
-                return False
-
-            escolha_habilidade = int(entrada_habilidade) - 1
-
-            if escolha_habilidade < 0 or escolha_habilidade >= len(pokemon.habilidades):
-                print("Habilidade inválida!")
-                return False
+            tabela_habilidades = Table(
+                title=f"Habilidades de {pokemon.nome}",
+                show_header=True,
+                header_style="bold cyan",
+            )
+            tabela_habilidades.add_column("Opção", justify="center", style="bold")
+            tabela_habilidades.add_column("Habilidade", style="green")
+            tabela_habilidades.add_column("PP", justify="right")
+            for i, h in enumerate(pokemon.habilidades, start=1):
+                tabela_habilidades.add_row(
+                    str(i), h.nome, f"{h.pp_atual}/{h.pp_maximo}"
+                )
+            print(tabela_habilidades)
+            opcoes_habilidade = [str(i) for i in range(1, len(pokemon.habilidades) + 1)]
+            escolha_habilidade = (
+                int(
+                    Prompt.ask(
+                        "[bold]Escolha a habilidade[/bold]", choices=opcoes_habilidade
+                    )
+                )
+                - 1
+            )
 
             habilidade = pokemon.habilidades[escolha_habilidade]
 
         return self.usar_item(item, habilidade, alvo)
 
     # Confirma que o item pertence ao treinador atual e chama o metodo de usar_item.
-    def usar_item(self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None):
+    def usar_item(
+        self, item: Item, habilidade: Habilidade = None, alvo: Pokemon = None
+    ):
 
         treinador = self.__turno_atual
 
         if item not in treinador.inventario:
-            print("Este item não está no inventário!")
+            print(
+                Panel(
+                    "Este item não está no inventário!",
+                    title="[bold red]ERRO[/bold red]",
+                    border_style="red",
+                    expand=False,
+                )
+            )
             return False
 
-        return treinador.usar_item(item, habilidade, alvo)
+        sucesso = treinador.usar_item(item, habilidade, alvo)
+        if sucesso:
+            destino = alvo if alvo is not None else treinador.pokemon_atual
+            texto_destino = (
+                f" em [bold green]{destino.nome}[/bold green]"
+                if destino is not None
+                else ""
+            )
+            print(
+                Panel(
+                    f"[bold green]{type(item).__name__}[/bold green] usado{texto_destino}.",
+                    title="[bold green]ITEM USADO[/bold green]",
+                    border_style="green",
+                    expand=False,
+                )
+            )
+        else:
+            print(
+                Panel(
+                    f"Não foi possível usar [bold]{type(item).__name__}[/bold].",
+                    title="[bold red]USO FALHOU[/bold red]",
+                    border_style="red",
+                    expand=False,
+                )
+            )
+        return sucesso
 
     # Faz o adversário escolher automaticamente uma habilidade ou trocar de Pokémon.
     def turno_adversario(self):
@@ -531,8 +759,16 @@ class Batalha:
         treinador = self.__adversario
         pokemon = treinador.pokemon_atual
 
-        print(f"\nTurno de {treinador.nome}!")
-        print(f"{pokemon.nome} está se preparando para atacar!")
+        print(
+            Panel(
+                f"[bold]{pokemon.nome}[/bold] está se preparando para atacar!",
+                title=f"[bold red]TURNO DE {treinador.nome.upper()}[/bold red]",
+                border_style="red",
+                expand=False,
+            )
+        )
+        with console.status("[cyan]Adversário pensando...", spinner="dots"):
+            sleep(2.5)
 
         habilidades_disponiveis = []
         for h in pokemon.habilidades:
@@ -543,13 +779,27 @@ class Batalha:
 
             habilidade = random.choice(habilidades_disponiveis)
 
-            print(f"\n{treinador.nome} escolheu {habilidade.nome}!")
+            print(
+                Panel(
+                    f"[bold red]{treinador.nome}[/bold red] escolheu [bold yellow]{habilidade.nome}[/bold yellow]!",
+                    title="[bold red]AÇÃO DO ADVERSÁRIO[/bold red]",
+                    border_style="red",
+                    expand=False,
+                )
+            )
 
             self.executar_ataque(habilidade)
 
         else:
 
-            print(f"{pokemon.nome} não possui PP suficiente!")
+            print(
+                Panel(
+                    f"[bold]{pokemon.nome}[/bold] não possui PP suficiente!",
+                    title="[bold yellow]SEM PP[/bold yellow]",
+                    border_style="yellow",
+                    expand=False,
+                )
+            )
 
             disponiveis = []
             for p in treinador.pokemons:
@@ -560,24 +810,48 @@ class Batalha:
 
                 novo = random.choice(disponiveis)
 
-                print(f"{treinador.nome} decidiu trocar de Pokémon!")
+                print(
+                    Panel(
+                        f"{treinador.nome} decidiu trocar para [bold red]{novo.nome}[/bold red]!",
+                        title="[bold red]TROCA DO ADVERSÁRIO[/bold red]",
+                        border_style="red",
+                        expand=False,
+                    )
+                )
 
                 self.trocar_pokemon(novo)
 
             else:
-                print("O adversário não possui ações disponíveis!")
+                print(
+                    Panel(
+                        "O adversário não possui ações disponíveis!",
+                        border_style="yellow",
+                        expand=False,
+                    )
+                )
 
     # Exibe o encerramento da batalha, o vencedor e o total de turnos realizados.
     def finalizar_batalha(self):
 
-        print("\n================================")
-        print("        FIM DA BATALHA!")
-        print("================================")
+        vencedor = (
+            f"[bold green]{self.__vencedor.nome}[/bold green]"
+            if self.__vencedor is not None
+            else "[bold yellow]Sem vencedor[/bold yellow]"
+        )
+        resumo = Table(show_header=False, box=None, padding=(0, 1))
+        resumo.add_column(style="bold cyan")
+        resumo.add_column()
+        resumo.add_row("Vencedor", vencedor)
+        resumo.add_row("Total de turnos", str(self.__turnos))
+        print(
+            Panel(
+                resumo,
+                title="[bold yellow]FIM DA BATALHA![/bold yellow]",
+                border_style="yellow",
+                expand=False,
+                padding=(1, 3),
+            )
+        )
 
-        if self.__vencedor is not None:
 
-            print(f"Vencedor: {self.__vencedor.nome}")
-
-        print(f"Total de turnos: {self.__turnos}")
-
-        print("================================")
+console = Console()

@@ -175,14 +175,22 @@ class Batalha:
                 if p.nocauteado or p.hp <= 0:
                     estado = "[red]Nocauteado[/red]"
                 else:
-                    estado = f"[bold]{p.hp}/{p.hp_maximo}[/bold][bold red]HP[/bold red]"
+                    if p.hp == p.hp_maximo:
+                        cor = "green"
+                    elif p.hp < p.hp_maximo and p.hp > (p.hp_maximo / 2):
+                        cor = "yellow"
+                    elif p.hp < (p.hp_maximo / 2):
+                        cor = "red"
+                    estado = (
+                        f"[bold {cor}]{p.hp}[/bold {cor}]/{p.hp_maximo} [red]HP[/red]"
+                    )
 
                 equipe.append(f"{p.nome}: {estado}")
 
             tabela.add_row(
                 f"[bold green]{treinador.nome}[/bold green]",
                 f"[bold yellow]{pokemon.nome}[/bold yellow]",
-                f"[bold red]{pokemon.hp}/{pokemon.hp_maximo}[bold red]",
+                f"[bold {cor}]{pokemon.hp}[/bold {cor}]/{pokemon.hp_maximo}",
                 "\n".join(equipe),
             )
 
@@ -347,7 +355,9 @@ class Batalha:
         console.print(tabela)
 
         # O Prompt só aceita valores da lista, então não precisa validar na mão.
-        opcoes = [str(n) for n in range(len(pokemon.habilidades) + 1)]
+        opcoes = []
+        for n in range(len(pokemon.habilidades) + 1):
+            opcoes.append(str(n))
         entrada = Prompt.ask("[bold]Escolha uma habilidade[/bold]", choices=opcoes)
 
         if entrada == "0":
@@ -483,9 +493,10 @@ class Batalha:
         for i, pokemon in enumerate(treinador.pokemons):
 
             # Marca o Pokémon que já está em campo.
-            atual = (
-                " [dim](em campo)[/dim]" if pokemon is treinador.pokemon_atual else ""
-            )
+            if pokemon is treinador.pokemon_atual:
+                atual = " [dim](em campo)[/dim]"
+            else:
+                atual = ""
 
             if pokemon.nocauteado or pokemon.hp <= 0:
                 nome = f"[dim]{pokemon.nome}[/dim]{atual}"
@@ -501,7 +512,9 @@ class Batalha:
 
         console.print(tabela)
 
-        opcoes = [str(n) for n in range(len(treinador.pokemons) + 1)]
+        opcoes = []
+        for n in range(len(treinador.pokemons) + 1):
+            opcoes.append(str(n))
         entrada = Prompt.ask("[bold]Escolha um Pokémon[/bold]", choices=opcoes)
 
         if entrada == "0":
@@ -542,7 +555,10 @@ class Batalha:
         self.__pokemons_ativos[indice] = novo
 
         # Verde para o jogador, vermelho para o adversário.
-        cor = "green" if treinador == self.__jogador else "red"
+        if treinador == self.__jogador:
+            cor = "green"
+        else:
+            cor = "red"
 
         print(
             Panel(
@@ -598,7 +614,9 @@ class Batalha:
                 )
 
             print(tabela)
-            opcoes = [str(i) for i in range(1, len(disponiveis) + 1)]
+            opcoes = []
+            for opcao in range(1, len(disponiveis) + 1):
+                opcoes.append(str(opcao))
             escolha = (
                 int(
                     Prompt.ask(
@@ -622,7 +640,10 @@ class Batalha:
 
         self.__pokemons_ativos[indice] = novo
 
-        cor = "green" if treinador == self.__jogador else "red"
+        if treinador == self.__jogador:
+            cor = "green"
+        else:
+            cor = "red"
         print(
             Panel(
                 f"[bold {cor}]{novo.nome}[/bold {cor}] entrou na batalha!",
@@ -665,7 +686,9 @@ class Batalha:
             tabela.add_row(str(i), type(item).__name__, str(item.quantidade))
         print(tabela)
 
-        opcoes = [str(i) for i in range(1, len(inventario) + 1)]
+        opcoes = []
+        for opcao in range(1, len(inventario) + 1):
+            opcoes.append(str(opcao))
         escolha = int(Prompt.ask("[bold]Escolha um item[/bold]", choices=opcoes)) - 1
 
         item = inventario[escolha]
@@ -676,11 +699,10 @@ class Batalha:
         # O Reviver permite escolher um Pokémon nocauteado da equipe,
         # inclusive quando ele não é o Pokémon ativo.
         if isinstance(item, Reviver):
-            nocauteados = [
-                pokemon
-                for pokemon in treinador.pokemons
-                if pokemon.nocauteado or pokemon.hp <= 0
-            ]
+            nocauteados = []
+            for pokemon in treinador.pokemons:
+                if pokemon.nocauteado or pokemon.hp <= 0:
+                    nocauteados.append(pokemon)
 
             if not nocauteados:
                 print(
@@ -700,7 +722,9 @@ class Batalha:
             for i, pokemon in enumerate(nocauteados, start=1):
                 tabela_alvos.add_row(str(i), pokemon.nome)
             print(tabela_alvos)
-            opcoes_alvo = [str(i) for i in range(1, len(nocauteados) + 1)]
+            opcoes_alvo = []
+            for opcao in range(1, len(nocauteados) + 1):
+                opcoes_alvo.append(str(opcao))
             escolha_alvo = (
                 int(Prompt.ask("[bold]Escolha o Pokémon[/bold]", choices=opcoes_alvo))
                 - 1
@@ -726,7 +750,9 @@ class Batalha:
                     str(i), h.nome, f"{h.pp_atual}/{h.pp_maximo}"
                 )
             print(tabela_habilidades)
-            opcoes_habilidade = [str(i) for i in range(1, len(pokemon.habilidades) + 1)]
+            opcoes_habilidade = []
+            for opcao in range(1, len(pokemon.habilidades) + 1):
+                opcoes_habilidade.append(str(opcao))
             escolha_habilidade = (
                 int(
                     Prompt.ask(
@@ -760,12 +786,15 @@ class Batalha:
 
         sucesso = treinador.usar_item(item, habilidade, alvo)
         if sucesso:
-            destino = alvo if alvo is not None else treinador.pokemon_atual
-            texto_destino = (
-                f" em [bold green]{destino.nome}[/bold green]"
-                if destino is not None
-                else ""
-            )
+            if alvo is not None:
+                destino = alvo
+            else:
+                destino = treinador.pokemon_atual
+
+            if destino is not None:
+                texto_destino = f" em [bold green]{destino.nome}[/bold green]"
+            else:
+                texto_destino = ""
             print(
                 Panel(
                     f"[bold green]{type(item).__name__}[/bold green] usado{texto_destino}.",
